@@ -511,6 +511,11 @@
     transition: color 0.25s ease, opacity 0.25s ease;
   }
   .nav-hint span.active { color: var(--nav-active, var(--pink)); }
+  /* an open case study is a white page layered over whatever the scroll
+     position happens to be behind it (usually the dark hero, whose pink
+     labels vanish on white) — so while one is open the labels are dark */
+  body.case-open .nav-hint span { color: #3c3c3c; }
+  body.case-open .nav-hint span.active { color: var(--magenta); }
   .nav-hint svg { width: 13px; height: 13px; flex-shrink: 0; }
   /* hint-left's icon markup already uses the left-pointing chevron
      path (same one "back to case studies" etc. use elsewhere) — no
@@ -1029,6 +1034,21 @@
     width: 100%;
   }
   .case-detail-back svg { width: 15px; height: 15px; }
+  /* soft white fade pinned to the bottom edge of the scrolling page, so
+     the fixed "case studies" / "about" labels and the nav badge sit on a
+     clean background instead of on top of the text scrolling past them.
+     (sticky + negative margin keeps it inside the scroll container, so
+     it never covers the scrollbar) */
+  .case-detail-view::after {
+    content: '';
+    display: block;
+    position: sticky;
+    bottom: 0;
+    height: 104px;
+    margin-top: -104px;
+    background: linear-gradient(to top, #fff 40%, rgba(255,255,255,0));
+    pointer-events: none;
+  }
   .case-detail-inner {
     max-width: 860px;
     margin: 0 auto;
@@ -1934,6 +1954,7 @@
     caseDetailContent.classList.toggle('cd-editorial', editorial);
     caseDetailContent.innerHTML = editorial ? buildEditorialCase(data) : buildCaseHTML(data);
     caseDetailView.classList.add('open');
+    document.body.classList.add('case-open');
     caseDetailView.scrollTop = 0;
     // "back to home" lives in the slide-in panel, above "Selected
     // work" — only shown while an actual case study is open
@@ -1941,6 +1962,7 @@
   }
   function closeCaseDetail(){
     caseDetailView.classList.remove('open');
+    document.body.classList.remove('case-open');
     backHomeLink.hidden = true;
   }
   document.getElementById('caseDetailBack').addEventListener('click', function(){
@@ -2178,7 +2200,7 @@
     return 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(3) + ')';
   }
   var NAV_IDLE_LIGHT   = [249,149,172,0.55]; // pink — idle color on dark backgrounds (hero)
-  var NAV_IDLE_DARK    = [28,28,28,0.55];
+  var NAV_IDLE_DARK    = [28,28,28,0.8];  // charcoal — idle color on light backgrounds (pink panel, makers); 0.55 read as barely there on white
   var NAV_ACTIVE_LIGHT = [249,149,172,1];  // --pink
   var NAV_ACTIVE_DARK  = [191,48,120,1];   // --magenta
   var rootStyle = document.documentElement.style;
