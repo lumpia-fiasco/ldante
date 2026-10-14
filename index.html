@@ -511,11 +511,6 @@
     transition: color 0.25s ease, opacity 0.25s ease;
   }
   .nav-hint span.active { color: var(--nav-active, var(--pink)); }
-  /* an open case study is a white page layered over whatever the scroll
-     position happens to be behind it (usually the dark hero, whose pink
-     labels vanish on white) — so while one is open the labels are dark */
-  body.case-open .nav-hint span { color: #3c3c3c; }
-  body.case-open .nav-hint span.active { color: var(--magenta); }
   .nav-hint svg { width: 13px; height: 13px; flex-shrink: 0; }
   /* hint-left's icon markup already uses the left-pointing chevron
      path (same one "back to case studies" etc. use elsewhere) — no
@@ -1015,39 +1010,54 @@
     transform: none;
     pointer-events: auto;
   }
-  .case-detail-back {
+  /* top bar of an open case study: "Back to case studies" on the left,
+     "About" mirrored on the right. These replace the bottom nav while a
+     case is open (see body.case-open below) — the edge-hover zones that
+     open the case list and the About panel still work exactly the same */
+  .case-detail-bar {
     position: sticky;
     top: 0;
     z-index: 1;
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 16px;
     padding: clamp(20px,3vw,32px) clamp(24px,6vw,80px);
     background: rgba(255,255,255,0.92);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid rgba(0,0,0,0.08);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .case-detail-back, .case-detail-about {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    padding: 0;
     font-family: var(--font-ui);
     font-size: 0.8rem;
     font-weight: 600;
     color: #1a1a1a;
     cursor: pointer;
-    width: 100%;
+    transition: color 0.15s ease;
   }
-  .case-detail-back svg { width: 15px; height: 15px; }
-  /* soft white fade pinned to the bottom edge of the scrolling page, so
-     the fixed "case studies" / "about" labels and the nav badge sit on a
-     clean background instead of on top of the text scrolling past them.
-     (sticky + negative margin keeps it inside the scroll container, so
-     it never covers the scrollbar) */
-  .case-detail-view::after {
-    content: '';
-    display: block;
-    position: sticky;
-    bottom: 0;
-    height: 104px;
-    margin-top: -104px;
-    background: linear-gradient(to top, #fff 40%, rgba(255,255,255,0));
-    pointer-events: none;
+  .case-detail-back:hover, .case-detail-back:focus-visible,
+  .case-detail-about:hover, .case-detail-about:focus-visible,
+  .case-detail-about.active { color: var(--magenta); }
+  .case-detail-back svg, .case-detail-about svg { width: 15px; height: 15px; }
+
+  /* while a case study is open the bottom nav (labels, down chevron,
+     and the makers prev/next pair) is just a distraction — hide it
+     entirely; the top bar above takes over its two jobs */
+  body.case-open .nav-hint,
+  body.case-open .nav-hint-down,
+  body.case-open .nav-chevron-prev,
+  body.case-open .nav-chevron-next {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   .case-detail-inner {
     max-width: 860px;
@@ -1473,10 +1483,16 @@
      those stay reachable (and overlay this) the same as everywhere
      else on the page. -->
 <div class="case-detail-view" id="caseDetailView">
-  <button class="case-detail-back" id="caseDetailBack" type="button">
-    <svg viewBox="0 0 20 20" fill="none"><path d="M12.5 5L7.5 10l5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Back to case studies
-  </button>
+  <div class="case-detail-bar">
+    <button class="case-detail-back" id="caseDetailBack" type="button">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M12.5 5L7.5 10l5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to case studies
+    </button>
+    <button class="case-detail-about" id="caseDetailAbout" type="button">
+      About
+      <svg viewBox="0 0 20 20" fill="none"><path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
   <div class="case-detail-inner case-detail-light" id="caseDetailContent"></div>
 </div>
 
@@ -1616,6 +1632,8 @@
     gateBackingEl.classList.toggle('open', gateOpen);
     hintR.classList.toggle('active', aboutOpen);
     hintL.classList.toggle('active', gateOpen);
+    var caseAboutBtn = document.getElementById('caseDetailAbout');
+    if (caseAboutBtn) caseAboutBtn.classList.toggle('active', aboutOpen);
   }
 
   // set true right after "Back to home" closes the gate — the cursor
@@ -1971,6 +1989,15 @@
     // the detail view and leaving whatever's behind it showing
     gateOpen = true;
     aboutOpen = false;
+    render();
+  });
+
+  // top-right "About" in an open case study: same panel the right-edge
+  // hover opens, for anyone who'd rather click (and for touch screens,
+  // where the bottom hints it replaces are hidden while a case is open)
+  document.getElementById('caseDetailAbout').addEventListener('click', function(){
+    aboutOpen = true;
+    gateOpen = false;
     render();
   });
 
