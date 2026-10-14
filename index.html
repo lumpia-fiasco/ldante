@@ -97,10 +97,36 @@
      to give scroll yardage for the word-fill pacing; the content
      itself never physically moves. */
   .philosophy-spacer { position: relative; }
-  .philosophy-fixed {
+  /* the pink panel is a two-layer stack now (like the slide-in panels):
+     a cream paper backing behind the pink front sheet, each torn along
+     its bottom edge (see tornBottom in the script). The stack is what
+     scales/rotates/lifts on exit and carries the drop shadow; it hangs
+     12vh below the viewport so the tears sit off-screen while the panel
+     is at rest and only show once it lifts away */
+  .philosophy-stack {
     position: fixed;
-    inset: 0;
+    top: 0; left: 0; right: 0;
+    bottom: -12vh;
     z-index: 15;
+    pointer-events: none;
+    transform-origin: 50% 50vh; /* the viewport's center, not the taller stack's */
+    will-change: transform, filter;
+  }
+  .philosophy-backing {
+    position: absolute;
+    inset: 0;
+    background-color: #e7dfd0;
+    background-image: url('assets/ep_naturalwhite.png');
+    background-size: 400px 400px; /* native size — crisp, no upscaling */
+    opacity: 0;
+    pointer-events: none;
+  }
+  .philosophy-backing.visible { opacity: 1; }
+  .philosophy-fixed {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    bottom: 6vh;            /* 6vh below the viewport — see stack above */
+    padding-bottom: 6vh;    /* keeps the content centered in the visible viewport */
     display: flex;
     align-items: center;
     /* the intro copy pushed this taller than one screen on mobile —
@@ -126,7 +152,6 @@
        but it's what lets this act as one self-contained panel for
        the exit below, independent of the logo's own zoom transform */
     background: var(--pink);
-    will-change: transform, box-shadow;
   }
   .philosophy-fixed.visible {
     opacity: 1;
@@ -1516,6 +1541,8 @@
 
 <!-- ═══════════════ PHILOSOPHY: pinned, fills word by word ═══════════════ -->
 <div class="philosophy-spacer" id="philosophySpacer">
+  <div class="philosophy-stack" id="philosophyStack">
+  <div class="philosophy-backing" id="philosophyBacking"></div>
   <div class="philosophy-fixed" id="philosophyFixed">
     <div class="philosophy-inner">
       <h2 class="philosophy-title" id="philTitle">I work where the problem isn't fully defined yet.</h2>
@@ -1526,6 +1553,7 @@
         <p>I bring design, systems thinking, and product strategy together to turn ambiguity into something people can understand, use, and build on.</p>
       </div>
     </div>
+  </div>
   </div>
 </div>
 
@@ -2124,6 +2152,47 @@
   var heroLogo   = document.getElementById('heroLogo');
   var philSpacer = document.getElementById('philosophySpacer');
   var philFixed  = document.getElementById('philosophyFixed');
+  // Same organic tear as tornEdge, but along the BOTTOM edge of a box
+  // (x runs across, depth bites up from the bottom) — used for the pink
+  // panel and its paper backing.
+  function tornBottom(seed, steps, maxDepth, fineAmp, anchorCount){
+    var s = seed;
+    function rand(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }
+    var anchors = [{ x: 0, d: rand() * maxDepth }];
+    var pos = 0;
+    for (var i = 1; i < anchorCount - 1; i++){
+      pos += (100 / anchorCount) * (0.5 + rand());
+      var depth = rand() * maxDepth;
+      if (rand() < 0.22) depth = Math.min(maxDepth * 1.7, depth + maxDepth * 0.9);
+      anchors.push({ x: Math.min(98, pos), d: depth });
+    }
+    anchors.push({ x: 100, d: rand() * maxDepth });
+    anchors.sort(function(a, b){ return a.x - b.x; });
+    function coarseAt(x){
+      for (var i = 0; i < anchors.length - 1; i++){
+        var a = anchors[i], b = anchors[i + 1];
+        if (x >= a.x && x <= b.x){
+          var t = b.x === a.x ? 0 : (x - a.x) / (b.x - a.x);
+          return a.d + (b.d - a.d) * t;
+        }
+      }
+      return anchors[anchors.length - 1].d;
+    }
+    var pts = ['0% 0%', '100% 0%'];
+    for (var j = steps; j >= 0; j--){
+      var x = (j / steps) * 100;
+      var d = Math.max(0, coarseAt(x) + (rand() - 0.5) * fineAmp);
+      pts.push(x.toFixed(2) + '% ' + (100 - d).toFixed(2) + '%');
+    }
+    return 'polygon(' + pts.join(',') + ')';
+  }
+
+  var philStack   = document.getElementById('philosophyStack');
+  var philBacking = document.getElementById('philosophyBacking');
+  // front sheet (pink) tears shallower than the cream backing behind
+  // it so the two never nest — same trick as the slide-in panels
+  philFixed.style.clipPath   = tornBottom(311, 90, 2.4, 0.7, 9);
+  philBacking.style.clipPath = tornBottom(467, 90, 3.6, 1.0, 7);
 
   var philExitSpacer   = document.getElementById('philExitSpacer');
   var makersSpacer = document.getElementById('makersSpacer');
@@ -2498,6 +2567,7 @@
     // well before the dwell time meant for reading the pillars
     var philStart = philSpacer.offsetTop;
     philFixed.classList.toggle('visible', scrollY >= philStart);
+    philBacking.classList.toggle('visible', scrollY >= philStart);
     var philProgress = clamp01((scrollY - philStart) / fillRangePx);
     var filledCount = Math.round(philProgress * words.length);
     for (var i = 0; i < words.length; i++) {
@@ -2516,13 +2586,16 @@
     var exitScale  = 1 - exitT * 0.25;   // down to 75%
     var exitRotate = exitT * 5;          // slight 5deg turn
     var exitLift   = exitT * 140;        // vh — comfortably clears the viewport
-    philFixed.style.transform =
+    philStack.style.transform =
       'translateY(-' + exitLift.toFixed(1) + 'vh) ' +
       'scale(' + exitScale.toFixed(3) + ') ' +
       'rotate(' + exitRotate.toFixed(2) + 'deg)';
-    philFixed.style.boxShadow =
-      '0 ' + (40 * exitT).toFixed(0) + 'px ' + (90 * exitT).toFixed(0) +
-      'px rgba(0,0,0,' + (0.35 * exitT).toFixed(2) + ')';
+    // drop-shadow on the stack (not box-shadow on the sheet): the sheets
+    // are clip-path'd, which would slice a box-shadow off entirely
+    philStack.style.filter = exitT > 0
+      ? 'drop-shadow(0 ' + (40 * exitT).toFixed(0) + 'px ' + (45 * exitT).toFixed(0) +
+        'px rgba(0,0,0,' + (0.35 * exitT).toFixed(2) + '))'
+      : '';
     // the giant zoomed logo is still sitting there, solid pink, behind
     // the panel — fade it out early in the exit so it's gone well
     // before the panel has moved/shrunk enough to expose it
