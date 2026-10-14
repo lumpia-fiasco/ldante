@@ -1157,6 +1157,172 @@
     .case-detail-light .finding-block--padded .finding-tag { width: 100px; }
     .case-detail-light .workflow-tag { display: none; }
   }
+
+  /* ═══════════════════════════════════════════════════════════════
+     EDITORIAL LAYOUT (.cd-editorial) — opt-in per case via
+     `layout: 'editorial'` in case-studies-data.js. Image-led, closer
+     to a studio-portfolio case page: a sticky meta rail on the left,
+     a big rounded hero, a two-column lead, section rows with a small
+     title beside the prose, borderless lists, and every screenshot
+     as a rounded tile with a one-line caption underneath. Built at
+     render time from the case's existing markup (see
+     buildEditorialCase) — the copy itself isn't touched.
+     ═══════════════════════════════════════════════════════════════ */
+  .case-detail-inner.cd-editorial {
+    max-width: 1400px;
+    padding: clamp(28px,4vw,56px) clamp(20px,4vw,64px) 160px;
+  }
+  .cd-editorial .cdx-grid { display: grid; grid-template-columns: minmax(0,1fr); }
+  .cd-editorial .cdx-rail { display: none; }
+  .cd-editorial .cdx-meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .cd-editorial .cdx-meta-label { font-family: var(--font-ui); font-size: 0.8rem; color: #8a8a8a; }
+  .cd-editorial .cdx-meta-val { font-family: var(--font-ui); font-size: 0.9rem; line-height: 1.5; color: #1a1a1a; }
+  .cd-editorial .cdx-meta-inline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+    padding-top: 28px;
+    margin: 0 0 clamp(48px,7vw,96px);
+    border-top: 1px solid rgba(0,0,0,0.12);
+  }
+  @media (min-width: 1024px) {
+    .cd-editorial .cdx-grid { grid-template-columns: 190px minmax(0,1fr); column-gap: clamp(40px,5vw,96px); }
+    .cd-editorial .cdx-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      position: sticky;
+      top: 104px;
+      align-self: start;
+    }
+    .cd-editorial .cdx-meta-inline { display: none; }
+  }
+
+  /* tiles: every image sits in a rounded frame, edge to edge — the
+     source frames carry their own backdrop, so the tile just rounds
+     them off. Caption (title + one line) hangs underneath. */
+  .cd-editorial .cdx-fig { margin: 0 0 clamp(48px,7vw,104px); }
+  /* the black frame: every screenshot sits inside a near-black rounded
+     frame (the same #181818 the dark source images are exported on, so
+     those blend in) with an even margin around the image */
+  .cd-editorial .cdx-fig-tile { border-radius: clamp(18px,2.4vw,30px); overflow: hidden; background: #181818; padding: clamp(10px,1.8vw,26px); }
+  .cd-editorial .cdx-fig-tile img { display: block; width: 100%; height: auto; margin: 0; border-radius: clamp(8px,1vw,14px); }
+  .cd-editorial .cdx-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: clamp(8px,1vw,14px); }
+  .cd-editorial .cdx-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+  /* figures inside a section span the whole row, not just the prose column */
+  @media (min-width: 820px) { .cd-editorial .cs-section > .cdx-fig, .cd-editorial .cs-section > .cdx-fig-row { grid-column: 1 / -1; } }
+  .cd-editorial .cs-section > .cdx-fig { margin-bottom: 0; }
+  .cd-editorial .cdx-fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,2vw,24px); margin: 0 0 clamp(48px,7vw,104px); }
+  .cd-editorial .cdx-fig-row { align-items: stretch; }
+  .cd-editorial .cdx-fig-row .cdx-fig { margin: 0; display: flex; flex-direction: column; }
+  /* equal-height pair: the shorter image centers inside its black frame
+     so both captions land on the same line */
+  .cd-editorial .cdx-fig-row .cdx-fig-tile { flex: 1; display: flex; align-items: center; }
+  /* one screenshot per row (e.g. the dense ATS screens) */
+  .cd-editorial .cdx-fig-row--full { grid-template-columns: minmax(0,1fr); margin-bottom: clamp(32px,4vw,56px); }
+  @media (max-width: 560px) { .cd-editorial .cdx-fig-row { grid-template-columns: 1fr; } }
+  .cd-editorial .cdx-cap { margin-top: 12px; font-family: var(--font-ui); font-size: 0.85rem; line-height: 1.5; color: #8a8a8a; max-width: 70ch; }
+  .cd-editorial .cdx-cap strong { color: #1a1a1a; font-weight: 600; margin-right: 8px; }
+  .cd-editorial .cdx-hero { margin-bottom: clamp(40px,6vw,88px); }
+
+  /* lead: title on the left, intro + numbers on the right */
+  .cd-editorial .cdx-lead { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; margin-bottom: clamp(48px,7vw,96px); }
+  @media (min-width: 820px) {
+    .cd-editorial .cdx-lead { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); column-gap: clamp(32px,5vw,80px); }
+  }
+  .cd-editorial .cd-company { margin-bottom: 14px; }
+  .cd-editorial .cd-headline { font-size: clamp(1.7rem, 2.6vw, 2.6rem); line-height: 1.12; margin: 0; }
+  .cd-editorial .cd-intro { font-size: clamp(1.05rem,1.3vw,1.25rem); line-height: 1.55; color: #2b2b2b; margin: 0; max-width: 56ch; }
+  .cd-editorial .cd-metrics { gap: 0; margin: 36px 0 0; border-top: 1px solid rgba(0,0,0,0.12); }
+  .cd-editorial .cd-metric { flex: 1 1 140px; background: none; border: none; border-radius: 0; padding: 20px 24px 0 0; min-width: 0; }
+
+  /* sections: small title beside the prose */
+  .cd-editorial .cs-section { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; margin: clamp(56px,8vw,120px) 0; }
+  .cd-editorial .cs-section-header { border: none; padding: 0; margin: 0; }
+  .cd-editorial .cs-section-num { display: none; }
+  .cd-editorial .cs-section-title { font-family: var(--font-ui); font-size: 1.05rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
+  @media (min-width: 820px) {
+    .cd-editorial .cs-section { grid-template-columns: minmax(180px,0.7fr) minmax(0,1.6fr); column-gap: clamp(32px,5vw,80px); }
+    .cd-editorial .cs-section > *:not(.cs-section-header) { grid-column: 2; }
+    .cd-editorial .cs-section-header { grid-column: 1; grid-row: 1; }
+  }
+  .cd-editorial .cd-body { font-size: 1.02rem; line-height: 1.6; color: #2b2b2b; max-width: 60ch; }
+
+  /* lists and callouts: hairlines instead of boxes */
+  .case-detail-light.cd-editorial .workflow-block,
+  .case-detail-light.cd-editorial .finding-block { border: none; border-top: 1px solid rgba(0,0,0,0.12); border-radius: 0; margin: 1.5rem 0; }
+  .case-detail-light.cd-editorial .workflow-row,
+  .case-detail-light.cd-editorial .finding-row { align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .case-detail-light.cd-editorial .workflow-row,
+  .case-detail-light.cd-editorial .finding-row { gap: clamp(16px,3vw,32px); }
+  .case-detail-light.cd-editorial .workflow-step,
+  .case-detail-light.cd-editorial .finding-tag { background: none; border: none; padding: 0; width: 150px; flex-shrink: 0; color: #1a1a1a; font-weight: 600; font-size: 0.9rem; line-height: 1.35; justify-content: flex-start; text-align: left; align-items: flex-start; }
+  .case-detail-light.cd-editorial .workflow-body,
+  .case-detail-light.cd-editorial .finding-body { padding: 0; font-size: 0.95rem; line-height: 1.6; color: #3c3c3c; }
+  /* the one-line taglines inside the "patient experience" rows were
+     authored for a dark background (white at 40%) — unreadable here */
+  .case-detail-light.cd-editorial .workflow-body span[style] { color: #8a8a8a !important; }
+  .case-detail-light.cd-editorial .cs-callout { background: none; border-left: 2px solid #1a1a1a; border-radius: 0; padding: 0 0 0 18px; }
+  .case-detail-light.cd-editorial .cs-callout--problem { background: none; border-left-color: #1a1a1a; }
+  .case-detail-light.cd-editorial .cs-reflection { border: none; background: none; padding: 0; margin-top: 2.5rem; }
+  .case-detail-light.cd-editorial .cs-reflection-title { font-size: 1.05rem; font-weight: 600; }
+  /* on a phone the label column would squeeze the text to ~190px —
+     stack each label above its text instead */
+  /* ── other components used by the remaining cases ── */
+  .case-detail-light.cd-editorial .sprint-block { border: none; border-top: 1px solid rgba(0,0,0,0.12); border-radius: 0; margin: 1.5rem 0; }
+  .case-detail-light.cd-editorial .sprint-row { align-items: flex-start; gap: clamp(16px,3vw,32px); padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .case-detail-light.cd-editorial .sprint-label { background: none; border: none; padding: 0; width: 150px; flex-shrink: 0; color: #1a1a1a; font-weight: 600; font-size: 0.9rem; line-height: 1.35; justify-content: flex-start; text-align: left; align-items: flex-start; }
+  .case-detail-light.cd-editorial .sprint-body { padding: 0; font-size: 0.95rem; line-height: 1.6; color: #3c3c3c; }
+  .case-detail-light.cd-editorial .finding-block--padded { border: none; border-top: 1px solid rgba(0,0,0,0.12); border-radius: 0; padding: 0; margin: 1.5rem 0; }
+  .case-detail-light.cd-editorial .finding-block--padded .finding-row { padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.1); gap: clamp(16px,3vw,32px); }
+  .case-detail-light.cd-editorial .finding-block--padded .finding-row:first-child { padding-top: 14px; }
+  .case-detail-light.cd-editorial .finding-block--padded .finding-row:last-child { padding-bottom: 14px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .case-detail-light.cd-editorial .finding-block--padded .finding-tag { text-transform: none; letter-spacing: 0; justify-content: flex-start; text-align: left; font-size: 0.9rem; padding-top: 0; }
+  .case-detail-light.cd-editorial .workflow-tag { margin: 0 0 0 auto; padding: 2px 10px; border-radius: 100px; font-size: 0.7rem; align-self: flex-start; }
+
+  /* tradeoff cards: two columns split by a rule, no boxes */
+  .case-detail-light.cd-editorial .cs-tradeoff-grid { gap: clamp(20px,3vw,40px); margin: 1.5rem 0; }
+  .case-detail-light.cd-editorial .cs-tradeoff-card { border: none; border-top: 2px solid rgba(0,0,0,0.14); border-radius: 0; background: none; box-shadow: none; padding: 16px 0 0; }
+  .case-detail-light.cd-editorial .cs-tradeoff-card.chosen { border-top-color: #1a1a1a; background: none; box-shadow: none; }
+  .case-detail-light.cd-editorial .cs-tc-label, .case-detail-light.cd-editorial .cs-tradeoff-label { font-size: 0.72rem; color: #8a8a8a; }
+  .case-detail-light.cd-editorial .cs-tc-title, .case-detail-light.cd-editorial .cs-tradeoff-title { font-size: 1rem; font-weight: 600; }
+  .case-detail-light.cd-editorial .cs-tc-body, .case-detail-light.cd-editorial .cs-tradeoff-body { font-size: 0.95rem; line-height: 1.6; color: #3c3c3c; }
+  .case-detail-light.cd-editorial .cs-chosen-badge { background: #1a1a1a; color: #fff; border: none; border-radius: 100px; padding: 2px 9px; font-size: 0.68rem; margin-left: 8px; }
+
+  /* outcomes: a big figure on the left, what it means on the right */
+  .case-detail-light.cd-editorial .cs-outcome-row { align-items: flex-start; gap: clamp(16px,3vw,40px); padding: 22px 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .case-detail-light.cd-editorial .cs-outcome-row:first-of-type { border-top: 1px solid rgba(0,0,0,0.12); }
+  .case-detail-light.cd-editorial .cs-outcome-num { color: #1a1a1a; text-align: left; width: clamp(104px,11vw,140px); flex-shrink: 0; font-size: clamp(1.6rem,2.4vw,2.2rem); }
+  .case-detail-light.cd-editorial .cs-od-title { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+  .case-detail-light.cd-editorial .cs-od-body { font-size: 0.95rem; line-height: 1.6; color: #3c3c3c; max-width: 58ch; }
+  @media (max-width: 560px) {
+    .case-detail-light.cd-editorial .cs-outcome-row { flex-direction: column; gap: 8px; }
+    .case-detail-light.cd-editorial .cs-outcome-num { width: auto; text-align: left; }
+  }
+
+  /* hypotheses (assumed / actual / implication) */
+  .case-detail-light.cd-editorial .cs-hypothesis-block { border: none; border-top: 1px solid rgba(0,0,0,0.12); border-radius: 0; padding: 0; margin: 1.5rem 0; gap: 0; }
+  .case-detail-light.cd-editorial .cs-hyp-row { padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.1); gap: clamp(16px,3vw,32px); }
+  .case-detail-light.cd-editorial .cs-hyp-tag { min-width: 0; width: 150px; font-size: 0.8rem; color: #1a1a1a !important; }
+  .case-detail-light.cd-editorial .cs-hyp-body { font-size: 0.95rem; color: #3c3c3c; }
+  @media (max-width: 560px) { .case-detail-light.cd-editorial .cs-hyp-row { flex-direction: column; gap: 4px; } .case-detail-light.cd-editorial .cs-hyp-tag { width: auto; } }
+
+  /* quotes, alumni, closing note */
+  .case-detail-light.cd-editorial .cs-pull-quote { background: none; border-left: 2px solid #1a1a1a; border-radius: 0; padding: 4px 0 4px 24px; margin: 2rem 0; }
+  .case-detail-light.cd-editorial .cs-pull-quote-text { font-size: clamp(1.15rem,1.7vw,1.5rem); line-height: 1.4; }
+  .case-detail-light.cd-editorial .alumni-row { gap: 0; margin: 1.5rem 0; border-top: 1px solid rgba(0,0,0,0.12); }
+  .case-detail-light.cd-editorial .alumni-card { border: none; border-bottom: 1px solid rgba(0,0,0,0.1); border-radius: 0; background: none; padding: 14px 0; flex: 1 1 100%; display: flex; justify-content: space-between; gap: 16px; }
+  .case-detail-light.cd-editorial .cd-closer { border-top: 1px solid rgba(0,0,0,0.12); margin-top: clamp(40px,6vw,80px); padding-top: 24px; }
+  .case-detail-light.cd-editorial .cd-closer .cd-body { font-style: normal; font-size: 0.85rem; color: #8a8a8a; }
+
+  @media (max-width: 560px) {
+    .case-detail-light.cd-editorial .workflow-row,
+    .case-detail-light.cd-editorial .finding-row,
+    .case-detail-light.cd-editorial .sprint-row { flex-direction: column; gap: 6px; }
+    .case-detail-light.cd-editorial .workflow-step,
+    .case-detail-light.cd-editorial .finding-tag,
+    .case-detail-light.cd-editorial .sprint-label { width: auto; }
+  }
 </style>
 </head>
 <body>
@@ -1646,6 +1812,114 @@
     return html;
   }
 
+  // Editorial layout (see .cd-editorial in the CSS): rebuilds a case's
+  // existing markup into a rail + hero + lead + rows layout. Pulls the
+  // meta row out into a sticky rail, hoists the hero image to the top,
+  // and wraps every screenshot in a rounded tile with a caption taken
+  // from its own alt text ("Title — one line"). No copy is rewritten.
+  function esc(t){
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function buildEditorialCase(d){
+    var wrap = document.createElement('div');
+    wrap.innerHTML = d.content || '';
+
+    var meta = [];
+    var metaRow = wrap.querySelector('.cs-meta-row');
+    if (metaRow) {
+      Array.prototype.forEach.call(metaRow.children, function(c){
+        var l = c.querySelector('.cs-meta-label'), v = c.querySelector('.cs-meta-val');
+        if (!l || !v) return;
+        // split on commas that aren't inside parentheses
+        var vals = v.textContent.split(/,\s*(?![^()]*\))/).map(function(x){
+          x = x.trim();
+          return x.charAt(0).toUpperCase() + x.slice(1);
+        });
+        meta.push({ label: l.textContent, vals: vals });
+      });
+      metaRow.remove();
+    }
+    var metaItems = meta.map(function(m){
+      return '<div class="cdx-meta-item"><div class="cdx-meta-label">' + esc(m.label) + '</div>' +
+             '<div class="cdx-meta-val">' + m.vals.map(esc).join('<br>') + '</div></div>';
+    }).join('');
+
+    // caption text: "Title — one line" splits into a bold title plus a
+    // gray line; a single phrase is just the bold title
+    function captionHtml(text){
+      text = (text || '').trim();
+      if (!text) return '';
+      var parts = text.split(/\s+[—–]\s+/);
+      return '<figcaption class="cdx-cap">' +
+        (parts.length > 1
+          ? '<strong>' + esc(parts[0]) + '</strong>' + esc(parts.slice(1).join(' — '))
+          : '<strong>' + esc(text) + '</strong>') +
+        '</figcaption>';
+    }
+    // every screenshot (and video) sits in a black frame
+    function figureEl(inner, caption, extraClass){
+      var fig = document.createElement('figure');
+      fig.className = 'cdx-fig' + (extraClass ? ' ' + extraClass : '');
+      fig.innerHTML = '<div class="cdx-fig-tile">' + inner + '</div>' + caption;
+      return fig;
+    }
+    function imgFigure(img, caption, extraClass){
+      var clone = img.cloneNode(true);
+      clone.removeAttribute('class');
+      return figureEl(clone.outerHTML, caption === null ? '' : captionHtml(caption != null ? caption : img.getAttribute('alt')), extraClass);
+    }
+
+    // hero: the first wrapped or bare hero image, hoisted above the lead
+    var heroHtml = '';
+    var heroNode = wrap.querySelector('.cd-hero-img-wrap') || wrap.querySelector('img.cd-hero-img');
+    if (heroNode) {
+      var heroImg = heroNode.tagName === 'IMG' ? heroNode : heroNode.querySelector('img');
+      if (heroImg) heroHtml = imgFigure(heroImg, null, 'cdx-hero').outerHTML;
+      heroNode.remove();
+    }
+    // side-by-side pairs (each frame carries its own caption span)
+    wrap.querySelectorAll('.cd-screenshots-row').forEach(function(row){
+      var rowEl = document.createElement('div');
+      rowEl.className = 'cdx-fig-row' + (row.classList.contains('cd-screenshots-row--full') ? ' cdx-fig-row--full' : '');
+      row.querySelectorAll('.cd-screenshot-frame').forEach(function(fr){
+        var img = fr.querySelector('img'); if (!img) return;
+        var span = fr.querySelector('span');
+        rowEl.appendChild(imgFigure(img, span ? span.textContent : img.getAttribute('alt'), 'cdx-fig--in-row'));
+      });
+      row.replaceWith(rowEl);
+    });
+    // wrapped screenshots, any remaining hero wrappers, and bare screenshots
+    wrap.querySelectorAll('.cd-screenshot-wrap, .cd-hero-img-wrap').forEach(function(n){
+      var img = n.querySelector('img'); if (img) n.replaceWith(imgFigure(img));
+    });
+    wrap.querySelectorAll('img.cd-screenshot, img.cd-hero-img').forEach(function(img){
+      if (!img.closest('.cdx-fig')) img.replaceWith(imgFigure(img));
+    });
+    // video embeds
+    wrap.querySelectorAll('.cd-video-wrap').forEach(function(v){
+      var frame = v.querySelector('iframe'); if (!frame) return;
+      v.replaceWith(figureEl('<div class="cdx-video">' + frame.outerHTML + '</div>', '', 'cdx-fig--video'));
+    });
+
+    var metricsHtml = (d.metrics || []).map(function(m){
+      return '<div class="cd-metric"><span class="cd-metric-value">' + (m.value || m.val) +
+             '</span><span class="cd-metric-label">' + m.label + '</span></div>';
+    }).join('');
+
+    return '<div class="cdx-grid">' +
+      '<aside class="cdx-rail">' + metaItems + '</aside>' +
+      '<div class="cdx-main">' +
+        heroHtml +
+        '<div class="cdx-lead">' +
+          '<div><p class="cd-company">' + d.company + '</p><h1 class="cd-headline">' + (d.headline || d.title) + '</h1></div>' +
+          '<div>' + (d.intro ? '<p class="cd-intro">' + d.intro + '</p>' : '') +
+            (metricsHtml ? '<div class="cd-metrics">' + metricsHtml + '</div>' : '') + '</div>' +
+        '</div>' +
+        (metaItems ? '<div class="cdx-meta-inline">' + metaItems + '</div>' : '') +
+        wrap.innerHTML +
+      '</div></div>';
+  }
+
   var caseDetailView = document.getElementById('caseDetailView');
   var caseDetailContent = document.getElementById('caseDetailContent');
   var backHomeLink = document.getElementById('backHomeLink');
@@ -1656,7 +1930,9 @@
     var data = (typeof CASES !== 'undefined') && CASES[id];
     if (!data) return;
     logEvent('case_view', { case: id });
-    caseDetailContent.innerHTML = buildCaseHTML(data);
+    var editorial = data.layout === 'editorial';
+    caseDetailContent.classList.toggle('cd-editorial', editorial);
+    caseDetailContent.innerHTML = editorial ? buildEditorialCase(data) : buildCaseHTML(data);
     caseDetailView.classList.add('open');
     caseDetailView.scrollTop = 0;
     // "back to home" lives in the slide-in panel, above "Selected
@@ -1711,7 +1987,7 @@
         { id: 'teamshares-ats',      company: 'Teamshares — ATS',  color: '#1e3a5f', logo: 'assets/teamshares.svg', headline: 'Twenty-plus companies were hiring off the same broken spreadsheet.' },
         { id: 'meroxa',              company: 'Meroxa',            color: '#0E8FA5', logo: 'assets/meroxa.svg',     headline: 'We built the right product for the wrong person.' },
         { id: 'marketo-migration',   company: 'Marketo / Adobe',   color: '#4c1d95', logo: 'assets/marketo.svg',    headline: 'Sky had been rebuilt for months. Almost nobody had opted in.' },
-        { id: 'marketo-sky',         company: 'Marketo / Adobe',   color: '#7c2d4e', logo: 'assets/marketo.svg',    headline: 'I pitched a structural fix before touching a single component.' }
+        { id: 'marketo-sky',         company: 'Marketo / Adobe',   color: '#7c2d4e', logo: 'assets/marketo.svg',    headline: 'I pitched a fix to how we worked before touching a single component.' }
       ];
       var list = document.getElementById('caseList');
       CASE_ROWS.forEach(function(c){
