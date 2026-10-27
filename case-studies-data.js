@@ -992,7 +992,7 @@ const CASES = {
       </div>
 
       <div class="cd-hero-img-wrap">
-        <img src="assets/stream-to-dag.jpg" class="cd-hero-img" alt="Data flow diagram — a graph of how data moves between steps (a directed acyclic graph)" />
+        <img src="assets/stream-to-dag.jpg" class="cd-hero-img" alt="From a stream to a DAG — the concept of structuring a data application as a directed acyclic graph" />
       </div>
 
       <div class="cs-section">
@@ -1003,7 +1003,6 @@ const CASES = {
           <div class="cs-callout-label">The principle that shaped every structure decision</div>
           <p class="cd-body">Navigate by operational concern. &#34;What&#39;s running in production, and is anything wrong?&#34; should be answerable from the home screen with no drilling down. That pushed environment health, app status, and recent log activity to the top level instead of burying them three screens deep inside a pipeline detail view.</p>
         </div>
-        <p class="cd-body">The DAG view was the most debated call internally. A DAG (directed acyclic graph) is a diagram of how data flows from step to step. The concern: DAGs are harder to scan at a glance than a simple linear flow. My position: the complexity was already there, and we were just hiding it. Showing the real structure honestly, with good visual hierarchy and details revealed gradually, was better than a simplified metaphor that would break down the first time an engineer saw a real production setup. Engineers don&#39;t want you to lie to them about how their system works.</p>
       </div>
 
       <div class="cs-section">
@@ -1061,7 +1060,7 @@ const CASES = {
       <div class="cs-section">
         <div class="cs-section-header"><span class="cs-section-num">08</span><span class="cs-section-title">How the design system kept us from falling apart</span></div>
         <p class="cd-body">The change of direction compressed everything. We were redesigning the core structure, building new interaction patterns, and supporting a completely different type of user, all at once, with a small team, on a startup timeline.</p>
-        <p class="cd-body">The Yoshi design system, our shared set of interface parts and rules, wasn&#39;t a separate track. It&#39;s what kept the pace from collapsing into chaos. Component patterns for log display, environment switching, and DAG visualization were built once and reused across every new surface. Without those building blocks, every screen would have meant starting from scratch on decisions about density, type size, and how to organize information.</p>
+        <p class="cd-body">The Yoshi design system, our shared set of interface parts and rules, wasn&#39;t a separate track. It&#39;s what kept the pace from collapsing into chaos. Component patterns for log display and environment switching were built once and reused across every new surface. Without those building blocks, every screen would have meant starting from scratch on decisions about density, type size, and how to organize information.</p>
         <p class="cd-body">The tradeoff I navigated: speed versus consistency. Under pressure the temptation is to make one-off components, shipping something that works for this screen right now and reconciling later. I pushed against that every time. &#34;Later&#34; almost never comes at an early-stage startup, and a fragmented component library racks up design debt (shortcuts you pay for later) faster than anything else. A bit more time on each component up front meant every later screen moved faster. That math is always right.</p>
       </div>
 

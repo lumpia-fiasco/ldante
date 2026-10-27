@@ -1265,17 +1265,19 @@
   .cd-editorial .cdx-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: clamp(8px,1vw,14px); }
   .cd-editorial .cdx-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
   /* figures inside a section span the whole row, not just the prose column */
-  @media (min-width: 820px) { .cd-editorial .cs-section > .cdx-fig, .cd-editorial .cs-section > .cdx-fig-row { grid-column: 1 / -1; } }
+  /* (selector doubled up on purpose: the section grid's own
+     "everything but the title goes in column 2" rule has equal
+     specificity and comes later, and was winning) */
+  @media (min-width: 820px) { .case-detail-light.cd-editorial .cs-section > .cdx-fig, .case-detail-light.cd-editorial .cs-section > .cdx-fig-row { grid-column: 1 / -1; } }
   .cd-editorial .cs-section > .cdx-fig { margin-bottom: 0; }
-  .cd-editorial .cdx-fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,2vw,24px); margin: 0 0 clamp(48px,7vw,104px); }
-  .cd-editorial .cdx-fig-row { align-items: stretch; }
-  .cd-editorial .cdx-fig-row .cdx-fig { margin: 0; display: flex; flex-direction: column; }
-  /* equal-height pair: the shorter image centers inside its black frame
-     so both captions land on the same line */
-  .cd-editorial .cdx-fig-row .cdx-fig-tile { flex: 1; display: flex; align-items: center; }
-  /* one screenshot per row (e.g. the dense ATS screens) */
-  .cd-editorial .cdx-fig-row--full { grid-template-columns: minmax(0,1fr); margin-bottom: clamp(32px,4vw,56px); }
-  @media (max-width: 560px) { .cd-editorial .cdx-fig-row { grid-template-columns: 1fr; } }
+  /* screenshots never sit side by side: every figure spans the full width
+     of the main content area, one per row (a "row" is just a group of
+     consecutive shots that came from the same side-by-side pair in the
+     source markup, stacked with the same spacing as any other figure) */
+  .cd-editorial .cdx-fig-row { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(48px,7vw,104px); margin: 0 0 clamp(48px,7vw,104px); }
+  .cd-editorial .cdx-fig-row .cdx-fig { margin: 0; }
+  /* the dense ATS screens come one-per-row already; keep them grouped tighter */
+  .cd-editorial .cdx-fig-row--full { margin-bottom: clamp(32px,4vw,56px); }
   .cd-editorial .cdx-cap { margin-top: 12px; font-family: var(--font-ui); font-size: 0.85rem; line-height: 1.5; color: #8a8a8a; max-width: 70ch; }
   .cd-editorial .cdx-cap strong { color: #1a1a1a; font-weight: 600; margin-right: 8px; }
   .cd-editorial .cdx-hero { margin-bottom: clamp(40px,6vw,88px); }
