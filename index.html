@@ -499,6 +499,13 @@
        white shape collapsed them into unreadable blobs */
     opacity: 0.88;
   }
+  /* the other logos are square, padded canvases sized by height; this one
+     is a wide wordmark (about 3.6:1, no padding), so it's sized by width
+     instead — a 98px-tall version would be over 350px wide */
+  .logo-row img.logo-wide {
+    height: auto;
+    width: clamp(67px,9.5vw - 15px,93px);
+  }
 
   /* ── nav hint (replaces the button) ──
      Fixed, not scoped to the hero — the about/password panels stay
@@ -1403,6 +1410,7 @@
       <img src="assets/logos/tmobile.png" alt="T-Mobile">
       <img src="assets/logos/medhost.png" alt="MedHost">
       <img src="assets/logos/gibson.png" alt="Gibson">
+      <img src="assets/logos/usb.svg" alt="U.S. Bank" class="logo-wide">
     </div>
   </div>
 
