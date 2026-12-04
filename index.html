@@ -318,30 +318,9 @@
     transition: opacity 0.4s ease;
   }
   .contact-fixed.visible { opacity: 1; pointer-events: auto; }
-  .contact-portrait {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    height: 100%;
-    width: auto;
-    /* sized by height alone, this could get as wide as the viewport
-       is tall — on a narrower, tallish window (a resized laptop
-       browser, not just "mobile") that leaves no room for the text
-       and the two visually collide. */
-    max-width: min(63vw, 690px);
-    /* no cropping — shows the whole image, anchored bottom-right */
-    object-fit: contain;
-    object-position: bottom right;
-    pointer-events: none;
-  }
-  @media (max-width: 900px) {
-    /* the text/links need the width back once the portrait's natural
-       aspect ratio would otherwise start overlapping them */
-    .contact-portrait { display: none; }
-  }
   .contact-inner {
     position: relative;
-    z-index: 1; /* above .contact-portrait, which sits behind everything */
+    z-index: 1;
     width: 100%;
     max-width: 1160px;
     margin: 0 auto;
@@ -1587,7 +1566,6 @@
 <!-- CONTACT: "Me in other places" — the very last section -->
 <div class="contact-spacer" id="contactSpacer">
   <div class="contact-fixed" id="contactFixed">
-    <img class="contact-portrait" src="assets/portrait%201.png" alt="" aria-hidden="true">
     <div class="contact-inner">
       <h2 class="philosophy-title contact-title" id="contactTitle">Me in other places</h2>
       <p class="contact-lede">If you're figuring out what to build, how to make it work, or where to go next, I'd love to hear about it.</p>
