@@ -6,18 +6,18 @@ const CASES = {
     layout: 'editorial',
     company: 'Vye Health',
     headline: 'The provider side was in pilot. The patient experience wasn\'t close.',
-    intro: 'Twelve disconnected screens, built fast with AI, became five patient areas that fit together. I also built a design system, a shared set of rules and parts, strong enough for an AI tool to build with.',
+    intro: 'Twelve disconnected AI-built screens became five patient areas that fit together. I also built a design system and a Claude skill with guardrails, which beat the CEO\'s goal for how closely our work matched that system.',
     metrics: [
-      { value: '5',      label: 'patient areas, designed from start to finish' },
-      { value: '~60%',   label: 'of the way to the real product in first-draft prototypes, from a Claude Code skill' },
-      { value: 'Seed', label: 'round raised, with the product ready to pilot in time for the presentations' },
+      { value: '5',        label: 'patient areas, designed from start to finish' },
+      { value: '~75%',     label: 'of components in line with the design system at the first deployments after the skill, against the CEO\'s goal of 60%' },
+      { value: 'In pilot', label: 'both the patient and provider experiences, after a successful seed round' },
     ],
     content: `
       <div class="cs-meta-row">
         <div><div class="cs-meta-label">Role</div><div class="cs-meta-val">Founding Designer (Contract)</div></div>
         <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Product design, how the app is organized, prototyping with AI, design systems</div></div>
-        <div><div class="cs-meta-label">Delivered</div><div class="cs-meta-val">Patient experience (5 areas), provider-side messages, task panel and shop, design system, Claude Code skill</div></div>
-        <div><div class="cs-meta-label">Tools</div><div class="cs-meta-val">Figma (including its MCP and Code Connect tools), Claude Code, mobile-first design tokens</div></div>
+        <div><div class="cs-meta-label">Delivered</div><div class="cs-meta-val">Patient experience (5 areas), patient onboarding, provider-side connections (messages, task panel, shop integration), design system, Claude skill</div></div>
+        <div><div class="cs-meta-label">Tools</div><div class="cs-meta-val">Figma (including its MCP and Code Connect tools), Claude Code, Claude Cowork, mobile-first design tokens</div></div>
       </div>
 
       <div class="cd-hero-img-wrap">
@@ -26,85 +26,68 @@ const CASES = {
 
       <div class="cs-section">
         <div class="cs-section-header"><span class="cs-section-num">01</span><span class="cs-section-title">What I walked into</span></div>
-        <p class="cd-body">Vye Health is building VyeOS, an AI system for private medical practices. In short, it takes messy health data from labs, devices, electronic health records (EHRs), and notes, organizes it so it can be searched, and puts AI on top to reason about it. When I joined, the provider side, the tools clinicians use, was already in a live pilot. The patient side had a different problem.</p>
-        <p class="cd-body">The patient experience had been built fast with AI tools to test ideas. That was a smart use of the tools, and it sped up early exploration. But the result wasn&#39;t ready for anything more. The navigation changed from screen to screen. Parts that should have been identical looked and worked differently. Related features sat on separate screens with no connection between them. The navigation followed the order things were built in, not the order patients needed them. Nothing tied it together.</p>
-        <p class="cd-body">Vye was heading into seed fundraising in July 2026. The provider side was in pilot. The patient side needed to get there too, to show that the whole system held together as one product. Investors and design partners needed to see a patient journey that was clear, trustworthy, and connected to the clinical intelligence underneath. The fast-built screens couldn&#39;t show that.</p>
+        <p class="cd-body">Vye Health is building VyeOS, an AI system for private medical practices. It organizes messy health data from labs, devices, electronic health records (EHRs), and notes, then puts AI on top to reason about it. The provider side, the tools clinicians use, was already in a live pilot.</p>
+        <p class="cd-body">The patient side had been built fast with AI tools to test ideas. That sped up early exploration, but the result wasn&#39;t ready for more. Navigation changed from screen to screen. Parts that should have been identical worked differently. The app followed the order things were built in, not the order patients needed them.</p>
+        <p class="cd-body">Vye was heading into seed fundraising, and investors and design partners needed to see one product that held together.</p>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">02</span><span class="cs-section-title">Constraints</span></div>
-        <p class="cd-body">A traditional design process wasn&#39;t on the table. Three things shaped how I worked:</p>
+        <div class="cs-section-header"><span class="cs-section-num">02</span><span class="cs-section-title">Constraints and research</span></div>
         <div class="finding-block">
           <div class="finding-row">
-            <div class="finding-tag">Timeline</div>
-            <div class="finding-body">A short contract at a pre-seed startup working toward its seed round, an early funding round. There was no room for long research phases or slow review cycles.</div>
+            <div class="finding-tag">Time</div>
+            <div class="finding-body">This was the main limit, and it led us to scale back some ideas.</div>
           </div>
           <div class="finding-row">
             <div class="finding-tag">Live pilot</div>
-            <div class="finding-body">The provider side was already being tested with real users. The team was shipping and changing things in real time, and design had to keep up.</div>
+            <div class="finding-body">The team was changing the provider side in real time, and design had to keep up.</div>
           </div>
           <div class="finding-row">
             <div class="finding-tag">Learning already paid for</div>
-            <div class="finding-body">The AI-built screens held months of real product thinking. Throwing them out would have meant discarding decisions the team had already paid for.</div>
+            <div class="finding-body">The AI-built screens held months of product thinking worth keeping.</div>
+          </div>
+          <div class="finding-row">
+            <div class="finding-tag">Mobile</div>
+            <div class="finding-body">Patients would mostly use their phones, so I designed for mobile from day one.</div>
           </div>
         </div>
-        <div class="cs-callout">
-          <div class="cs-callout-label">The core design challenge</div>
-          <p class="cd-body">How do you turn a pile of disconnected, inconsistent patient screens into one experience that&#39;s ready for a pilot? And how do you do it without slowing the team down, without throwing away what works, and without a traditional design process the timeline couldn&#39;t support?</p>
-        </div>
+        <p class="cd-body">We observed recorded appointments with patients, watching mainly from the provider side without stepping in to ask questions, and got patient feedback afterward. We also ran individual testing sessions with providers.</p>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">My approach: prototype, refine, get feedback, capture what I learned</span></div>
-        <p class="cd-body">My approach was a tight loop. I&#39;d prototype whole patient workflows in Claude Code, full flows rather than single screens. Then I&#39;d bring them into Figma and refine them against the design system. That always turned something up: a stakeholder&#39;s reaction, an engineering constraint, or just the clarity that comes from seeing a flow in a more considered state. Whatever turned up, I fed back into the skill, a set of instructions that teaches Claude Code how our design system works.</p>
-        <div class="workflow-block">
-          <div class="workflow-row">
-            <div class="workflow-step">01 &nbsp;Prototype</div>
-            <div class="workflow-body">Move fast in Claude Code to build entire patient workflows from start to finish, not just screens.</div>
-          </div>
-          <div class="workflow-row">
-            <div class="workflow-step">02 &nbsp;Refine</div>
-            <div class="workflow-body">Bring the prototypes into Figma and refine them using the design system&#39;s reusable parts and named style values. This is where decisions became explicit.</div>
-          </div>
-          <div class="workflow-row">
-            <div class="workflow-step">03 &nbsp;Feedback</div>
-            <div class="workflow-body">Reactions from stakeholders, input from engineers, and the clarity that comes from seeing a flow in a more considered state.</div>
-          </div>
-          <div class="workflow-row">
-            <div class="workflow-step">04 &nbsp;Capture</div>
-            <div class="workflow-body">Feed every lesson back into the design system skill, so the next round starts more correct than the last.</div>
-          </div>
-        </div>
-        <p class="cd-body">Each round made the next one faster. The more I captured, the more each new prototype got right on its own. The gap between a first draft and something 60% or more ready for production kept shrinking. Speed and consistency fed each other.</p>
-      </div>
-
-      <div class="cd-screenshot-wrap">
-        <img src="assets/healthtech-mob-booking.png" class="cd-screenshot" alt="Appointment booking — select time slot and enter details" />
+        <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">My approach</span></div>
+        <p class="cd-body">I ran a tight loop: prototype whole patient workflows in Claude Code, refine them in Figma against the design system, get feedback, and capture each lesson in the skill. The skill, which I built in Claude Code and ported to Claude Cowork, is a set of instructions that teaches Claude how our design system works.</p>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">The patient experience</span></div>
-        <p class="cd-body">The first move was consolidation. About 12 screens covered what should have been 5 areas. Collapsing them is what made the structure of the app easy to follow. Each area got a clear job, and several connected directly to the provider side.</p>
-        <div class="workflow-block">
-          <div class="workflow-row">
-            <div class="workflow-step">Home</div>
-            <div class="workflow-body"><span style="font-family:var(--font-ui);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);display:block;margin-bottom:8px">Changes with where the patient is in their care.</span>The AI chatbot (V) responded to where the patient was in their care. Before an appointment, it asked patients for questions and concerns. Those went into the provider&#39;s visit notes and came back up during the appointment as talking-point reminders. After the appointment, it opened with a care plan summary and purchase links for recommended medications. The content followed the moment.</div>
+        <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">What the skill fixed</span></div>
+        <p class="cd-body">The biggest problem was forms. Form components were designed and displayed inconsistently, and one was often swapped for another. I fixed the visual inconsistency, then added guardrails that tied each component to a specific use.</p>
+        <p class="cd-body">To measure progress, I counted how many components were in line with the design system. The CEO&#39;s goal was 60%. At the first deployments after the skill went in, we were at about 75%.</p>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-section-header"><span class="cs-section-num">05</span><span class="cs-section-title">The patient experience</span></div>
+        <p class="cd-body">About 12 screens became 5 areas, each with a clear job.</p>
+        <div class="finding-block">
+          <div class="finding-row">
+            <div class="finding-tag">Home</div>
+            <div class="finding-body">Changes with where the patient is in their care.</div>
           </div>
-          <div class="workflow-row">
-            <div class="workflow-step">Care Journal</div>
-            <div class="workflow-body"><span style="font-family:var(--font-ui);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);display:block;margin-bottom:8px">The full record in one place.</span>Appointments, medications, care notes, and messages from the care team. What a provider documented or ordered showed up automatically in the patient&#39;s journal, and what a patient raised showed up in the provider&#39;s notes. Supplement and medication recommendations came with purchase links straight to the shop. Information moved both ways with no one copying it over by hand.</div>
+          <div class="finding-row">
+            <div class="finding-tag">Care Journal</div>
+            <div class="finding-body">Holds appointments, medications, care notes, and messages in one place.</div>
           </div>
-          <div class="workflow-row">
-            <div class="workflow-step">Shop</div>
-            <div class="workflow-body"><span style="font-family:var(--font-ui);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);display:block;margin-bottom:8px">From recommendation to purchase, in one path.</span>Purchases started from provider recommendations. A medication order or supplement suggestion became a direct path to buy it, right in the patient&#39;s context. A full browse-and-discover shop is the future version. Tying version one to the care workflow meant shipping something complete and purposeful, not an open store with no connection to the patient&#39;s care.</div>
+          <div class="finding-row">
+            <div class="finding-tag">Shop</div>
+            <div class="finding-body">Starts from what a provider recommends. I tied version one to the care plan instead of launching an open store.</div>
           </div>
-          <div class="workflow-row">
-            <div class="workflow-step">Profile</div>
-            <div class="workflow-body"><span style="font-family:var(--font-ui);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);display:block;margin-bottom:8px">Complete at your own pace.</span>Personal details, contacts, and health history: the basics the rest of the experience and the care team relied on. It was designed to fill in gradually as patients use the product, so it never blocks access to care.</div>
+          <div class="finding-row">
+            <div class="finding-tag">Profile</div>
+            <div class="finding-body">Fills in gradually, so it never blocks access to care.</div>
           </div>
-          <div class="workflow-row">
-            <div class="workflow-step">Integrations</div>
-            <div class="workflow-body"><span style="font-family:var(--font-ui);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);display:block;margin-bottom:8px">Never ask twice.</span>Wearables, health platforms, and EHRs. Data the patient had already given elsewhere followed them in, so they never had to repeat it. Relevant device data showed up on Home with guidance on what to ask the provider.</div>
+          <div class="finding-row">
+            <div class="finding-tag">Integrations</div>
+            <div class="finding-body">Bring in data from wearables, health platforms, and EHRs, so patients don&#39;t have to repeat it.</div>
           </div>
         </div>
       </div>
@@ -118,19 +101,7 @@ const CASES = {
       </div>
 
       <div class="cd-screenshot-wrap">
-        <img src="assets/healthtech-dt-telehealth.png" class="cd-screenshot" alt="Telehealth call — the patient's Questions &amp; Concerns panel stays visible during the video appointment" />
-      </div>
-
-      <div class="cd-screenshot-wrap">
-        <img src="assets/healthtech-dt-home-postappt.png" class="cd-screenshot" alt="Home — post-appointment: V surfaces the care plan with purchase CTAs for recommended medications" />
-      </div>
-
-      <div class="cd-screenshot-wrap">
-        <img src="assets/healthtech-dt-carejournal.png" class="cd-screenshot" alt="Care Journal — full record of medication changes, labs ordered, next steps, and appointment notes" />
-      </div>
-
-      <div class="cd-screenshot-wrap">
-        <img src="assets/healthtech-mob-join.png" class="cd-screenshot" alt="Join the visit — mobile appointment reminder and video call" />
+        <img src="assets/healthtech-dt-home-postappt.png" class="cd-screenshot" alt="Home — post-appointment: V surfaces the care plan with purchase buttons for recommended medications" />
       </div>
 
       <div class="cd-screenshot-wrap">
@@ -138,76 +109,62 @@ const CASES = {
       </div>
 
       <div class="cd-screenshot-wrap">
-        <img src="assets/healthtech-mob-journal.png" class="cd-screenshot" alt="Care Journal — mobile view of appointments, care plans, and provider notes" />
+        <img src="assets/healthtech-dt-carejournal.png" class="cd-screenshot" alt="Care Journal — full record of medication changes, labs ordered, next steps, and appointment notes" />
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">05</span><span class="cs-section-title">Decisions worth explaining</span></div>
+        <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">Decisions worth explaining</span></div>
         <div style="display:flex;flex-direction:column;gap:1.5rem">
-
           <div>
             <p class="cd-body" style="margin-bottom:0.5rem"><strong>Consolidate before adding</strong></p>
-            <p class="cd-body">The AI-built flows used about 12 screens for what should have been 5 areas. My first instinct was to redesign each one. The better move was to consolidate first and work out what belonged together before designing anything. That consolidation is what made the structure of the app easy to follow.</p>
-            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">I had to convince stakeholders to step back from specific screens they were attached to.</p></div>
+            <p class="cd-body">My first instinct was to redesign all 12 screens. The better move was to work out what belonged together first.</p>
+            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">I had to persuade stakeholders to step back from screens they were attached to.</p></div>
           </div>
-
           <div>
-            <p class="cd-body" style="margin-bottom:0.5rem"><strong>A Home that responds to the patient&#39;s moment</strong></p>
-            <p class="cd-body">The original home screen was a blank chat window: a text box with a row of suggested prompts under it. It put the burden on the patient to know what to ask. The AI already had the context, including the upcoming appointment, the care history, and where the patient was in their journey. I redesigned Home around that. V&#39;s content and framing change with the care moment, so patients get what they need without having to ask for it.</p>
-            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">More complexity in the content logic, for a much clearer experience at any given moment.</p></div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>A Home that uses what we already know</strong></p>
+            <p class="cd-body">I rejected a bare Home: an empty chatbot screen with prompt hints. It left patients to figure out what to ask. Instead, Home leads with what we already know, such as appointment times and required documents, then adds prescription information and whether lab results are available.</p>
+            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">More complex content logic, for a clearer experience.</p></div>
           </div>
-
           <div>
-            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Connect the patient and provider sides directly</strong></p>
-            <p class="cd-body">The patient&#39;s questions and concerns panel didn&#39;t just need to exist. It had to feed into the provider&#39;s visit notes and come back up during the appointment. That meant designing across both sides, not just the patient&#39;s.</p>
-            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">More coordination with the contractor designing the provider side, but information moved in the right direction without anyone reconciling it by hand.</p></div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Availability as the reason to sign up</strong></p>
+            <p class="cd-body">I designed patient onboarding, the path from the public website to creating an account and booking a first appointment. Another designer handled provider onboarding. The growth team had a big impact on mine: we changed how availability appeared on the public side, using open appointments as the carrot that leads someone to book.</p>
           </div>
-
-          <div>
-            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Design for mobile first, not shrink down from desktop</strong></p>
-            <p class="cd-body">Patients would mostly use the product on their phones. I decided to design for mobile from day one rather than design for desktop and squeeze it down.</p>
-            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">More constraint up front, but components that felt right in the setting patients actually use them.</p></div>
-          </div>
-
-          <div>
-            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Fix it in the system, not just on the screen</strong></p>
-            <p class="cd-body">Every time I resolved an inconsistency, I had a choice: fix it on that screen, or write it into the design system skill. Writing it into the skill was slower in the moment, but every later prototype started from a more correct place.</p>
-            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">Counterintuitive on a short contract, but it multiplied my output instead of just adding to it.</p></div>
-          </div>
-
         </div>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">Where the patient and provider sides met</span></div>
-        <p class="cd-body">A different contractor designed the provider experience. But the places where the two sides had to connect were mine. That&#39;s where the real flow lives: visit notes, orders, and recommendations moving the right way without anyone stitching them together by hand.</p>
+        <div class="cs-section-header"><span class="cs-section-num">07</span><span class="cs-section-title">Where the patient and provider sides met</span></div>
+        <p class="cd-body">A different contractor designed the provider experience. I worked on three places where it connects to the patient side.</p>
         <div class="finding-block">
           <div class="finding-row">
             <div class="finding-tag">Messages</div>
-            <div class="finding-body">Patient and provider messages flowing both ways. What a patient raised in Care Journal showed up in the provider&#39;s thread, and provider replies flowed back into the patient&#39;s journal automatically.</div>
+            <div class="finding-body">What a patient raised in Care Journal showed up in the provider&#39;s thread, and replies flowed back into the journal.</div>
           </div>
           <div class="finding-row">
             <div class="finding-tag">Task panel</div>
-            <div class="finding-body">Action items for providers that came out of patient interactions: documentation requests, follow-up reminders, lab orders. I designed it so providers could act without leaving what they were doing.</div>
+            <div class="finding-body">Patient interactions created action items for providers, such as documentation requests, follow-up reminders, and lab orders.</div>
           </div>
           <div class="finding-row">
-            <div class="finding-tag">Shop (provider side)</div>
-            <div class="finding-body">A medication, supplement, or device recommended in a provider&#39;s visit notes created a purchase option in the patient&#39;s shop automatically. A clinical recommendation turned into something the patient could act on.</div>
+            <div class="finding-tag">Shop</div>
+            <div class="finding-body">I had a hand in integrating it into the provider experience. A medication, supplement, or device recommended in visit notes became something the patient could buy.</div>
           </div>
         </div>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">07</span><span class="cs-section-title">Outcome</span></div>
-        <p class="cd-body">The outcome is a patient experience with a real structure: five areas that hold together as one product. The loop of prototype, refine, feedback, and capture meant every workflow I built made the next one easier. Information flows between provider and patient across messages, tasks, and shop without anyone stitching it together by hand.</p>
-        <p class="cd-body">The result was a successful seed round. This was pre-revenue work, so the outcomes I can point to are pilot-readiness and investor confidence, which is what the timeline called for. Usage numbers will follow once the platform has paying customers to measure.</p>
+        <div class="cs-section-header"><span class="cs-section-num">08</span><span class="cs-section-title">Outcome</span></div>
+        <p class="cd-body">The seed round closed, and both the patient and provider experiences reached pilot. This is pre-revenue work, so I can point to the pilot and investor confidence, not usage numbers.</p>
         <div class="cs-reflection">
           <div class="cs-reflection-title">Reflection</div>
-          <p class="cd-body"><strong>Fast AI-built screens show you exactly what the system is missing.</strong> The inherited screens showed what happens when speed outruns structure: fast, disconnected, and more expensive to untangle than to have built right. The tool moved fast. What was missing was a system to move fast inside.</p>
-          <p class="cd-body"><strong>What surprised me most was the naming, not the prototyping.</strong> Getting components and style values to match by name, by meaning, and by what each one is for is tedious work. But it decided whether the Claude Code skill produced fast, consistent output or fast drift. The tool is only as good as the system it reads from. That&#39;s what turned the skill from a demo into something the team relied on.</p>
-          <p class="cd-body"><strong>Every shortcut around the foundation created problems that cost more than the time it saved.</strong> That held every time we tested it. Speed and consistency fed each other on this project, but only because the system came first.</p>
-          <p class="cd-body"><strong>On a platform like this, the real design work is in the handoffs.</strong> Designing a good screen is manageable. The hard part is deciding what information moves from the patient&#39;s journal to the provider&#39;s notes, at the right moment and in the right direction. Getting those connections right is the difference between one product and two separate apps.</p>
+          <p class="cd-body"><strong>The surprise was the naming.</strong> Getting components and style values to match by name and by purpose is tedious work. It&#39;s a big part of what let the skill produce consistent output instead of fast drift.</p>
+          <p class="cd-body"><strong>The real design work is in the handoffs.</strong> The hard part is deciding what information moves between patient and provider, when, and in which direction.</p>
         </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-section-header"><span class="cs-section-num">09</span><span class="cs-section-title">Where I&#39;d take it next</span></div>
+        <p class="cd-body">It depends on where Vye heads. Given similar circumstances, I&#39;d go further into shipping code and connect patients&#39; wearables and EHR data more deeply.</p>
+        <p class="cd-body">I&#39;d also explore a space where all of a patient&#39;s providers can meet around a medical issue. Medical professionals often work independently of each other, and my hunch is that moving toward medical teams would help patients and providers alike. It could also put Vye at the center of that work, building awareness and adoption.</p>
       </div>
     `,
   },
@@ -218,7 +175,7 @@ const CASES = {
     headline: 'A design system built to be read by a machine as well as a human.',
     intro: 'The team wanted speed: the ability to put any idea in front of the room fast. Prototyping with AI, often called vibecoding, made that possible in theory. But AI output is only as good as the system underneath it. Without a rigorous design system, the shared rules and reusable parts a product is built from, written so a machine can read them, AI-generated screens would drift from the product&#39;s look and feel right away, and nobody could trust them for real decisions. My job was to build a system that made vibecoding actually work.',
     metrics: [
-      { value: '~60%',     label: 'of the way to the real product in first-draft prototypes, reached reliably' },
+      { value: '~75%',     label: 'of components in line with the design system at the first deployments after the skill, against a goal of 60%' },
       { value: '2',        label: 'component tracks, one for machines and one for designers' },
       { value: '1',        label: 'set of design tokens (named style values) powering both' },
     ],
@@ -226,7 +183,7 @@ const CASES = {
       <div class="cs-meta-row">
         <div><div class="cs-meta-label">Role</div><div class="cs-meta-val">Founding Designer (Contract)</div></div>
         <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Design systems, prototyping with AI, design engineering (where design meets code), mobile</div></div>
-        <div><div class="cs-meta-label">Tools</div><div class="cs-meta-val">Figma (including its MCP and Code Connect tools), Claude Code, mobile-first design tokens</div></div>
+        <div><div class="cs-meta-label">Tools</div><div class="cs-meta-val">Figma (including its MCP and Code Connect tools), Claude Code, Claude Cowork, mobile-first design tokens</div></div>
       </div>
 
       <img src="assets/healthtech-ds-foundations.png" class="cd-hero-img" alt="Design system foundations — color scales, the Geist type scale, corner radius and shadow styles" />
@@ -254,8 +211,8 @@ const CASES = {
             <div class="workflow-body">One track was built for machines. Components were exposed through Code Connect (a Figma feature that links design components to real code) via the Figma MCP, so the vibecoding skill could map Figma components to production code without guesswork. The other track was built for people: components tailored to the growing design team and tuned for speed as the team scaled. Both drew from the same token foundation.</div>
           </div>
           <div class="workflow-row">
-            <div class="workflow-step">Claude Code skill</div>
-            <div class="workflow-body">A custom skill, a set of written instructions for Claude Code, that could take a rough idea from anyone in the organization and generate a prototype at least 60% polished on the first try. That was close enough to production quality to be useful for early decisions, not just a proof of concept.</div>
+            <div class="workflow-step">Claude skill</div>
+            <div class="workflow-body">A custom skill, a set of written instructions I built in Claude Code and ported to Claude Cowork, that could take a rough idea from anyone in the organization and generate a prototype from it. The goal was 60% of components in line with the design system. At the first deployments, we were at about 75%. That was close enough to production quality to be useful for early decisions, not just a proof of concept.</div>
           </div>
           <div class="workflow-row">
             <div class="workflow-step">Mobile-first foundation</div>
@@ -271,8 +228,8 @@ const CASES = {
         <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">Outcome</span></div>
         <div class="finding-block">
           <div class="finding-row">
-            <div class="finding-tag">~60% of the way there</div>
-            <div class="finding-body">The vibecoding skill reliably reached this on the first try. It was polished enough that engineers, product managers, and non-designers could generate credible prototypes without waiting on a designer.</div>
+            <div class="finding-tag">~75% in line</div>
+            <div class="finding-body">At the first deployments after the skill went in, against a goal of 60%. Prototypes were polished enough that engineers, product managers, and non-designers could generate credible prototypes without waiting on a designer.</div>
           </div>
           <div class="finding-row">
             <div class="finding-tag">Less of a bottleneck</div>
