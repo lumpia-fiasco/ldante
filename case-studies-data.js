@@ -259,17 +259,17 @@ const CASES = {
   'teamshares-payroll': {
     layout: 'editorial',
     company: 'Teamshares',
-    headline: 'The ask was a data display. The problem was three hours of work nobody should have been doing.',
-    intro: 'Industry leads, the people who advise the presidents of Teamshares companies, were spending half their day on manual prep before they could have a single useful conversation with a president. The brief said "one place to view payroll data." The real job was getting that prep time down to zero.',
+    headline: 'The ask was a data display. The problem was the prep work before every conversation.',
+    intro: 'Industry leads advise the presidents of Teamshares companies. The brief said "one place to view payroll data." I designed a tool that took them straight to analysis, and cut the workflow in half.',
     metrics: [
-      { value: '1.5 hrs', label: 'for the end-to-end workflow, down from 3' },
-      { value: '135 hrs', label: 'saved per cycle across six leads' },
-      { value: '$3.1M',   label: 'in annual efficiency gains' },
+      { value: '3 \u2192 1.5',   label: 'hours per company, per pay cycle' },
+      { value: '135 hrs',      label: 'saved each pay cycle across six leads and 90 companies' },
+      { value: 'Still in use', label: 'by industry leads after a major company restructuring' },
     ],
     content: `
       <div class="cs-meta-row">
         <div><div class="cs-meta-label">Role</div><div class="cs-meta-val">Solo Design Lead</div></div>
-        <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Discovery (research), product design, integration architecture (how the systems connect)</div></div>
+        <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Research, product design, how the systems connect</div></div>
         <div><div class="cs-meta-label">Partners</div><div class="cs-meta-val">Product manager, finance leadership, data engineering, 2 engineers</div></div>
         <div><div class="cs-meta-label">Pilot users</div><div class="cs-meta-val">6 industry leads across 90+ network companies</div></div>
       </div>
@@ -279,60 +279,66 @@ const CASES = {
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">01</span><span class="cs-section-title">What industry leads actually do</span></div>
-        <p class="cd-body">Teamshares buys small businesses, then hands the reins to new presidents, often first-time operators with no MBA or operations background. Each president gets a company. Teamshares expects industry leads to make sure the operations underneath that company don&#39;t fail.</p>
-        <p class="cd-body">The ask made sense on paper: give industry leads a place to view payroll data and generate reports. But it assumed the problem was display. It wasn&#39;t.</p>
+        <div class="cs-section-header"><span class="cs-section-num">01</span><span class="cs-section-title">What industry leads do</span></div>
+        <p class="cd-body">Teamshares buys small businesses and hands them to new presidents, often first-time operators. Industry leads make sure the operations under each company hold up. The ask was to give them a place to view payroll data and make reports. That assumed the problem was display.</p>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">02</span><span class="cs-section-title">What I found in discovery</span></div>
-        <p class="cd-body">Before opening Figma, I spent time with the leads. I shadowed their workflow, watched how they built the payroll lists they already used, and learned their vocabulary. What I found was three hours of manual prep before every conversation that mattered.</p>
+        <div class="cs-section-header"><span class="cs-section-num">02</span><span class="cs-section-title">What I learned from watching</span></div>
+        <p class="cd-body">I observed industry leads as they worked, and interviewed them and the stakeholders above them. The work took about three hours per company, much of it spent before any useful conversation could start.</p>
         <div class="workflow-block">
           <div class="workflow-row">
             <div class="workflow-step">Export</div>
-            <div class="workflow-body">Pull a CSV (a spreadsheet file) from the payroll system. Which system depended on the company: Gusto, ADP, Paychex, or BambooHR.</div>
-            <span class="workflow-tag tag-gone">eliminated</span>
+            <div class="workflow-body">Pull a file from the payroll system, which differed by company.</div>
           </div>
           <div class="workflow-row">
             <div class="workflow-step">Import</div>
-            <div class="workflow-body">Bring it into a spreadsheet, match up the columns, and clean the format. Every system exports slightly differently.</div>
-            <span class="workflow-tag tag-gone">eliminated</span>
+            <div class="workflow-body">Load it into Metabase, a data tool.</div>
           </div>
           <div class="workflow-row">
-            <div class="workflow-step">Calculate</div>
-            <div class="workflow-body">Run formulas. Build waterfall charts (charts that show how a total changes step by step) by hand. Compare one pay period to the next. Track changes in overtime, PTO, headcount, and bonuses.</div>
-            <span class="workflow-tag tag-gone">eliminated</span>
+            <div class="workflow-step">Clean</div>
+            <div class="workflow-body">Clean up the data.</div>
           </div>
           <div class="workflow-row">
-            <div class="workflow-step">Import again</div>
-            <div class="workflow-body">Pull it into Metabase, a charting tool, to visualize it. Then analyze.</div>
-            <span class="workflow-tag tag-gone">eliminated</span>
+            <div class="workflow-step">Move</div>
+            <div class="workflow-body">Move it into a spreadsheet.</div>
           </div>
           <div class="workflow-row">
-            <div class="workflow-step">The conversation</div>
-            <div class="workflow-body">Finally, sit down with the president and share the insight.</div>
-            <span class="workflow-tag tag-kept">the actual job</span>
+            <div class="workflow-step">Chart</div>
+            <div class="workflow-body">Build charts.</div>
+          </div>
+          <div class="workflow-row">
+            <div class="workflow-step">Meet</div>
+            <div class="workflow-body">Analyze, then meet with the president.</div>
           </div>
         </div>
         <div class="cs-callout">
-          <div class="cs-callout-label">The reframe that changed the brief</div>
-          <p class="cd-body">&#34;How do we display payroll data?&#34; became &#34;How do we get leads straight to analysis, and straight to the conversation?&#34; That&#39;s a different product. The second one is a workflow that happens to show data. Every decision came from that distinction.</p>
+          <div class="cs-callout-label">The reframe</div>
+          <p class="cd-body">The question changed from &#34;How do we display payroll data?&#34; to &#34;How do we get leads straight to analysis and the conversation?&#34;</p>
         </div>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">What the leads actually needed to see</span></div>
-        <p class="cd-body">I did a full walkthrough of how leads did their analysis in spreadsheets before the dashboard existed. They compared one pay period to the next. They tracked changes in overtime, PTO, and headcount, laid out so they could spot the story at a glance, without doing math first.</p>
-        <p class="cd-body">The key insight: leads needed comparisons, the prior period against the current one. The change mattered more than the number. A payroll run with $180K in overtime means nothing in isolation. A payroll run with overtime up 40% from the prior period starts a conversation.</p>
-        <div class="cs-callout">
-          <div class="cs-callout-label">Why this shaped every decision after it</div>
-          <p class="cd-body">Once I understood the job was spotting change, the information hierarchy was clear. Changes go at the top. Raw figures support them, not the other way around. That carried all the way down to Metabase and the component design.</p>
-        </div>
-        <p class="cd-body">I found a charting library that could recreate the waterfall and period-over-period views leads were already building by hand. Meeting them in the way they already thought about the data meant nothing new to learn, and faster adoption from a pilot group with no time for a learning curve.</p>
       </div>
 
       <div class="cd-screenshot-wrap">
-        <img src="assets/teamshares-industry-lead-workflow.png" class="cd-screenshot" alt="Industry Lead workflow" />
+        <img src="assets/teamshares-industry-lead-workflow.png" class="cd-screenshot" alt="Industry lead workflow" />
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">Decisions worth explaining</span></div>
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+          <div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Show change, not just numbers</strong></p>
+            <p class="cd-body">$180K in overtime means little on its own. Overtime up 40% from last period starts a conversation. I put changes first and raw figures underneath, and found a charting library that recreated the views leads already built by hand, so there was little new to learn.</p>
+          </div>
+          <div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Connect to payroll directly, and look past payroll</strong></p>
+            <p class="cd-body">Manual file uploads would have been faster to build, but leads would still own most of the busywork. We went with live connections. As we headed that way, my product manager brought up Merge, a service that connects to many payroll systems at once. I suggested extending the integrations beyond payroll toward a more complete platform, and that direction was adopted.</p>
+            <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">We depended on an outside service. In exchange, we didn&#39;t build a connector for every system, which saved development hours and the extra sprints it would have taken to build a proper integration tool.</p></div>
+          </div>
+          <div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Ship change highlighting before anomaly detection</strong></p>
+            <p class="cd-body">I wanted a dashboard that flagged unusual patterns on its own. The integrations were new, so there was no history to define &#34;normal.&#34; We shipped clear highlighting of changes between pay periods instead.</p>
+          </div>
+        </div>
       </div>
 
       <div class="cd-screenshot-wrap">
@@ -340,95 +346,28 @@ const CASES = {
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">Connecting to every payroll system</span></div>
-        <p class="cd-body">Payroll data at Teamshares doesn&#39;t live in one place. Ninety-plus companies in the network run everything from Gusto to ADP to Paychex to BambooHR. The systems differ, their export formats differ, and a lot of manual work stitched them together.</p>
-        <div class="cs-tradeoff-grid">
-          <div class="cs-tradeoff-card">
-            <div class="cs-tc-label">Option A</div>
-            <div class="cs-tc-title">Manual import flow</div>
-            <div class="cs-tc-body">Leads upload CSVs. The dashboard handles display and calculation. It was faster to build and simpler to connect. But leads would still own the export-and-import loop, which was most of the three hours we were trying to eliminate.</div>
-          </div>
-          <div class="cs-tradeoff-card chosen">
-            <div class="cs-tc-label">Option B <span class="cs-chosen-badge">selected</span></div>
-            <div class="cs-tc-title">Live integrations via Merge</div>
-            <div class="cs-tc-body">Connect directly to each payroll system, so leads open the dashboard and the data is already there. It took more engineering up front, but it&#39;s the only version that actually eliminates the prep work instead of just organizing it.</div>
-          </div>
-        </div>
-        <p class="cd-body">We used Merge, a service that connects to many payroll systems through one interface, to build it. It let us move fast against a scattered vendor landscape without building a custom connector for every payroll system. The tradeoff was depending on a third-party service. The alternative was more internal engineering work every time a new payroll system joined the network. Teamshares was acquiring companies constantly, so the Merge dependency was the right bet.</p>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">05</span><span class="cs-section-title">Designing for the platform</span></div>
-        <p class="cd-body">Once the integrations were in place, payroll data was live and structured inside Teamshares for the first time. I pushed hard to design the integration layer to serve the whole platform, not just the industry leads&#39; workflow.</p>
+        <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">Beyond the payroll screen</span></div>
+        <p class="cd-body">I designed screens showing how connected payroll data could benefit other parts of TeamsharesOS, the company&#39;s platform.</p>
         <div class="finding-block">
           <div class="finding-row">
-            <div class="finding-tag">Roster sync</div>
-            <div class="finding-body">Once connected, payroll became the source of truth for employee rosters. A hire in BambooHR would show up automatically in TeamsharesOS, the company&#39;s own platform. A departure would trigger a deactivation flow.</div>
+            <div class="finding-tag">Employee rosters</div>
+            <div class="finding-body">Hires and departures in payroll carry through to the roster.</div>
           </div>
           <div class="finding-row">
-            <div class="finding-tag">Cap table updates</div>
-            <div class="finding-body">Roster changes flowed into cap table updates automatically. (A cap table is the record of who owns what.) New hires entering the equity program and departures leaving it all came straight from the payroll integration, with no manual reconciliation.</div>
-          </div>
-          <div class="finding-row">
-            <div class="finding-tag">Platform foundation</div>
-            <div class="finding-body">The payroll section set a new pattern in TeamsharesOS for how financial data shows up across the platform. Every later financial-data feature had a template to build from instead of starting from scratch.</div>
+            <div class="finding-tag">Ownership records</div>
+            <div class="finding-body">Those changes carry into the cap table, the record of who owns what.</div>
           </div>
         </div>
-        <p class="cd-body">The argument I made internally: the integration work is the expensive part. Building it for one workflow and rebuilding it for three more is three times the cost for the same result. Do it once, do it right, and let the whole platform inherit it.</p>
       </div>
 
-      <div class="cd-screenshots-row">
-        <div class="cd-screenshot-frame">
-          <img src="assets/teamshares-system-effect.png" alt="System effect" />
-          <span>Platform-wide cascade</span>
-        </div>
-        <div class="cd-screenshot-frame">
-          <img src="assets/teamshares-integration.png" alt="Integration hub" />
-          <span>Integration hub</span>
-        </div>
+      <div class="cd-screenshot-wrap">
+        <img src="assets/teamshares-system-effect.png" class="cd-screenshot" alt="How payroll changes carry across the platform" />
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">The concession: flagging unusual patterns vs. highlighting changes</span></div>
-        <p class="cd-body">The version I wanted to ship was anomaly detection: a dashboard that flags unusual patterns automatically before a lead even opens the screen. The problem was data maturity. The integrations were brand new, so there was no history to define what &#34;normal&#34; looked like for any given company.</p>
-        <div class="cs-tradeoff-grid">
-          <div class="cs-tradeoff-card">
-            <div class="cs-tc-label">What I wanted</div>
-            <div class="cs-tc-title">Anomaly detection</div>
-            <div class="cs-tc-body">Automatic flagging of unusual patterns against a company&#39;s history, so leads open the dashboard and the outliers are already surfaced. It needs enough historical data to know what normal looks like.</div>
-          </div>
-          <div class="cs-tradeoff-card chosen">
-            <div class="cs-tc-label">What we shipped <span class="cs-chosen-badge">selected</span></div>
-            <div class="cs-tc-title">Change highlighting</div>
-            <div class="cs-tc-body">Make change clear. Show movement between pay periods at a glance. A deliberate foothold that starts collecting the signals needed for smarter detection later.</div>
-          </div>
-        </div>
-        <p class="cd-body">Highlighting changes was the right call given the constraint. But I made a mistake in how I reasoned about it: I let the ideal version crowd out a good-enough middle step. A simple threshold alert, flagging any payroll run that&#39;s 20% or more above the prior period, doesn&#39;t need historical patterns, just a rule. It was buildable from day one and I didn&#39;t push for it. The lesson I&#39;ve carried since: ask &#34;what&#39;s the best version of this we can ship now, given what we actually have?&#34; before asking &#34;can we ship the full vision?&#34;</p>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">07</span><span class="cs-section-title">What the outcomes mean</span></div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">1.5 hrs</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">End-to-end workflow, down from 3</div>
-            <div class="cs-od-body">The 1.5 hours that remained after the dashboard shipped was the actual job: analysis, drafting advice, and talking with the president. The prep was gone entirely, so &#34;50% less&#34; undersells it. Measured by observing the pilot leads&#39; workflow before and after launch.</div>
-          </div>
-        </div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">135 hrs</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Saved per cycle across six leads</div>
-            <div class="cs-od-body">Six leads, 1.5 hours saved per company per cycle, across 90+ companies. The math adds up fast at network scale. This is freed capacity, and nobody was cut. Leads used the time for more companies, deeper analysis, and higher-value conversations, which was the point.</div>
-          </div>
-        </div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">$3.1M</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Annual efficiency gains</div>
-            <div class="cs-od-body">Finance leadership calculated this by comparing fully loaded lead costs against the hours recovered. I didn&#39;t generate this number; they did, using the workflow time data from the pilot. It&#39;s the clearest sign the reframe from &#34;display problem&#34; to &#34;workflow problem&#34; was right. A better dashboard wouldn&#39;t have gotten there. Eliminating the prep did.</div>
-          </div>
-        </div>
+        <div class="cs-section-header"><span class="cs-section-num">05</span><span class="cs-section-title">Outcome</span></div>
+        <p class="cd-body">The workflow went from about three hours to 1.5 per company each pay cycle, measured by observing pilot leads before and after launch. What remained was the real job: analysis, advice, and the conversation. Across 90 companies, that&#39;s 135 hours each cycle that leads could spend on better work.</p>
+        <p class="cd-body">Teamshares later went through a major restructuring. The tool survived, and industry leads still use it.</p>
       </div>
 
       <div class="cd-video-wrap">
@@ -436,13 +375,9 @@ const CASES = {
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">08</span><span class="cs-section-title">What I&#39;d do differently</span></div>
-        <p class="cd-body">The threshold alert is the obvious one. Letting the full anomaly-detection vision crowd out a simpler version we could ship was a failure of prioritization, and it was mine.</p>
-        <p class="cd-body">The other: I&#39;d push earlier and harder on platform scope. The argument that the integration layer should serve the whole platform, not just the leads&#39; workflow, landed eventually. But it landed mid-build instead of at the start of scoping, and some architecture decisions had already been made around a narrower surface. That conversation needed to happen before the first design review.</p>
-        <div class="cs-reflection">
-          <div class="cs-reflection-title">What this project was really testing</div>
-          <p class="cd-body">Every Teamshares company is a small business with real employees who took a bet on employee ownership. The industry lead&#39;s job is to make sure that bet pays off. If they&#39;re spending half their day on spreadsheet prep, they&#39;re not doing that job, and the companies they&#39;re responsible for get less of what they need. The dashboard was about more than productivity. It was a lever on a model that matters. Getting the framing right at the start is what made everything else possible.</p>
-        </div>
+        <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">What I&#39;d do differently</span></div>
+        <p class="cd-body"><strong>Push for a simple alert.</strong> I let full anomaly detection crowd out a good middle step. A rule such as &#34;flag any run 20% above the last one&#34; needed no history. As far as I know, it never shipped.</p>
+        <p class="cd-body"><strong>Raise platform scope on day one.</strong> The case for integrations that served more than payroll landed mid-build, after some architecture choices were already made.</p>
       </div>
 
       <div class="cd-block cd-closer">

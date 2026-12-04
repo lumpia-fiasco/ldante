@@ -1248,6 +1248,10 @@
      those blend in) with an even margin around the image */
   .cd-editorial .cdx-fig-tile { border-radius: clamp(18px,2.4vw,30px); overflow: hidden; background: #181818; padding: clamp(10px,1.8vw,26px); }
   .cd-editorial .cdx-fig-tile img { display: block; width: 100%; height: auto; margin: 0; border-radius: clamp(8px,1vw,14px); }
+  /* these two diagrams are transparent PNGs with black labels and
+     connectors, which disappear against the black frame */
+  .cd-editorial .cdx-fig-tile img[src*="teamshares-industry-lead-workflow"],
+  .cd-editorial .cdx-fig-tile img[src*="teamshares-system-effect"] { background: #fff; }
   .cd-editorial .cdx-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: clamp(8px,1vw,14px); }
   .cd-editorial .cdx-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
   /* figures inside a section span the whole row, not just the prose column */
@@ -2053,7 +2057,7 @@
         // folded into the Vye Health case above; the old entry is still
         // in case-studies-data.js. Uncomment to list it separately again.
         // { id: 'vyehealth-ds',        company: 'Vye Health — DS',   color: '#3B3D8C', logo: null,                headline: 'A design system built to be read by a machine as well as a human.' },
-        { id: 'teamshares-payroll',  company: 'Teamshares',        color: '#DB8319', logo: 'assets/teamshares.svg', headline: 'The ask was a data display. The problem was three hours of work nobody should have been doing.' },
+        { id: 'teamshares-payroll',  company: 'Teamshares',        color: '#DB8319', logo: 'assets/teamshares.svg', headline: 'The ask was a data display. The problem was the prep work before every conversation.' },
         { id: 'teamshares-ats',      company: 'Teamshares — ATS',  color: '#1e3a5f', logo: 'assets/teamshares.svg', headline: 'Twenty-plus companies were hiring off the same broken spreadsheet.' },
         { id: 'meroxa',              company: 'Meroxa',            color: '#0E8FA5', logo: 'assets/meroxa.svg',     headline: 'We built the right product for the wrong person.' },
         // { id: 'marketo-migration',   company: 'Marketo / Adobe',   color: '#4c1d95', logo: 'assets/marketo.svg',    headline: 'Sky had been rebuilt for months. Almost nobody had opted in.' },
