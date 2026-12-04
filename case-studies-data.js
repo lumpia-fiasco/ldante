@@ -63,6 +63,9 @@ const CASES = {
         <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">What the skill fixed</span></div>
         <p class="cd-body">The biggest problem was forms. Form components were designed and displayed inconsistently, and one was often swapped for another. I fixed the visual inconsistency, then added guardrails that tied each component to a specific use.</p>
         <p class="cd-body">To measure progress, I counted how many components were in line with the design system. The CEO&#39;s goal was 60%. At the first deployments after the skill went in, we were at about 75%.</p>
+        <p class="cd-body">Underneath the skill, I rebuilt the color, spacing, and type tokens (named style values) so Figma and the code matched one to one, by name and by meaning. Two component tracks drew from that foundation: one linked to real code through Figma&#39;s Code Connect so the skill could use it, and a faster-moving one for the growing design team. I tested both with engineers in real code and fixed whatever broke or drifted, on mobile as well. I also replaced a muted text gray that failed contrast on white with one that meets the WCAG AA accessibility standard.</p>
+        <img src="assets/healthtech-ds-codeconnect.png" class="cd-screenshot" alt="Component library pilot — buttons, badges, form fields, and dialog, with the decisions behind them" />
+        <img src="assets/healthtech-ds-mobile.png" class="cd-screenshot" alt="Mobile patterns — booking, consent, confirmation, identity check, profile, and product screens" />
       </div>
 
       <div class="cs-section">
