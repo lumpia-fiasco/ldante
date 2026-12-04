@@ -390,17 +390,17 @@ const CASES = {
   'teamshares-ats': {
     layout: 'editorial',
     company: 'Teamshares',
-    headline: 'Twenty-plus companies were hiring off the same broken spreadsheet.',
-    intro: 'Teamshares was acquiring small businesses faster than it could place leaders to run them. The tool holding the whole operation together was a spreadsheet. The real problem was how the hiring process was set up. Nobody had designed a pipeline, only a tracker.',
+    headline: 'The ask was an applicant tracker. The need was leaders ready to place.',
+    intro: 'Teamshares buys small businesses and needs a president to run each one. I was hired to build an applicant tracking system (ATS). I turned it into a pipeline of leadership talent that was ready when a company needed it.',
     metrics: [
-      { value: '20+', label: 'leaders placed through the platform' },
+      { value: '20+', label: 'leaders placed into companies as Teamshares acquired them' },
       { value: '10+', label: 'qualified leaders kept on the bench for future roles' },
-      { value: '1',   label: 'source of truth, replacing Lever (hiring software) and spreadsheets entirely' },
+      { value: '1',   label: 'system of record, replacing Lever (hiring software) and spreadsheets' },
     ],
     content: `
       <div class="cs-meta-row">
         <div><div class="cs-meta-label">Role</div><div class="cs-meta-val">Solo Design Lead</div></div>
-        <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Discovery (research), system design, product design</div></div>
+        <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Research, system design, product design</div></div>
         <div><div class="cs-meta-label">Partners</div><div class="cs-meta-val">Product manager, recruiting team, engineering</div></div>
         <div><div class="cs-meta-label">Constraint</div><div class="cs-meta-val">80+ acquired companies, growing fast</div></div>
       </div>
@@ -410,13 +410,35 @@ const CASES = {
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">01</span><span class="cs-section-title">Why this wasn&#39;t really an applicant tracking problem</span></div>
-        <p class="cd-body">The brief was straightforward: build an applicant tracking system (ATS), the software recruiters use to follow candidates, to replace the spreadsheet the recruiting team ran on. But a few conversations in, it was clear a better tracker wasn&#39;t going to fix what was actually broken.</p>
-        <p class="cd-body">Teamshares&#39; business model is specific. They buy small businesses, transition them to employee ownership, and install a President to run each one. Putting the right President in place is the unlock. Without the right person, the whole model stalls. And executive hiring takes 2 to 6 months on average, so every open President slot meant a company sitting in limbo.</p>
-        <p class="cd-body">They had 80+ companies acquired. Some Presidents were running two companies at once to cover gaps. The spreadsheet failed because nobody had designed for what recruiting at this volume, and with these stakes, actually required.</p>
+        <div class="cs-section-header"><span class="cs-section-num">01</span><span class="cs-section-title">What I walked into</span></div>
+        <p class="cd-body">Teamshares buys small businesses, moves them to employee ownership, and installs a president to run each one. Without the right person, that company waits. Executive hiring usually takes two to six months.</p>
+        <p class="cd-body">With more than 80 companies acquired, some presidents were covering two at once. The recruiting team was working out of Lever and spreadsheets, and I was hired to build an applicant tracking system.</p>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-section-header"><span class="cs-section-num">02</span><span class="cs-section-title">What I learned from the recruiters</span></div>
+        <p class="cd-body">I observed and interviewed our in-house recruiting team and worked closely with them. Copying their existing hiring flow into a new tool wouldn&#39;t solve the problem.</p>
+        <div class="finding-block">
+          <div class="finding-row">
+            <div class="finding-tag">No shared language</div>
+            <div class="finding-body">One recruiter&#39;s &#34;phone screen&#34; was another&#39;s &#34;intro call.&#34; It was hard to tell where anyone stood.</div>
+          </div>
+          <div class="finding-row">
+            <div class="finding-tag">No bench</div>
+            <div class="finding-body">Qualified people who weren&#39;t placed dropped out of view. Each new opening started from zero.</div>
+          </div>
+          <div class="finding-row">
+            <div class="finding-tag">No visibility</div>
+            <div class="finding-body">Executives couldn&#39;t see how many future presidents were in the pipeline or where it was stuck.</div>
+          </div>
+          <div class="finding-row">
+            <div class="finding-tag">One hire at a time</div>
+            <div class="finding-body">Find, evaluate, place, done. The business needed candidates who stayed warm between openings.</div>
+          </div>
+        </div>
         <div class="cs-callout">
-          <div class="cs-callout-label">The reframe that changed the project</div>
-          <p class="cd-body">The team was asking, &#34;How do we track candidates better?&#34; The right question was, &#34;How do we build a talent pipeline that makes sure Teamshares always has qualified leaders ready to place?&#34; A candidate tracker improves individual hires. A talent pipeline is infrastructure that builds on itself over time. I pushed for the second framing before a single screen was designed.</p>
+          <div class="cs-callout-label">The reframe</div>
+          <p class="cd-body">The question changed from &#34;How do we track candidates better?&#34; to &#34;How do we always have qualified leaders ready to place?&#34; That was my call, and I made it before designing screens.</p>
         </div>
         <div class="cs-pull-quote">
           <p class="cs-pull-quote-text">"A knack for turning complex problems into clear, user-friendly solutions, always keeping the user's needs at the forefront."</p>
@@ -424,80 +446,51 @@ const CASES = {
         </div>
       </div>
 
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">02</span><span class="cs-section-title">What discovery looked like</span></div>
-        <p class="cd-body">Discovery here wasn&#39;t just recruiter interviews. I mapped the entire operating model: how acquisitions flowed, how President slots opened, how candidates moved through the process, and what happened to the ones who didn&#39;t get placed. That last part mattered more than anyone had thought to document.</p>
-        <div class="finding-block--padded">
-          <div class="finding-row">
-            <span class="finding-tag">No shared language</span>
-            <span class="finding-body">Each recruiter tracked candidates differently. What one called a &#34;phone screen&#34; another called an &#34;intro call.&#34; Nobody had agreed on how to describe where someone stood, which made pipeline visibility across the team close to impossible.</span>
-          </div>
-          <div class="finding-row">
-            <span class="finding-tag">No bench</span>
-            <span class="finding-body">Qualified candidates who weren&#39;t placed fell out of the system completely. Every new opening started from zero. The team did a lot of work to find and evaluate candidates, then threw it away when a hire didn&#39;t close.</span>
-          </div>
-          <div class="finding-row">
-            <span class="finding-tag">No visibility</span>
-            <span class="finding-body">Executives had no way to see pipeline health: how many Presidents-in-waiting were in the system, how close they were to ready for placement, or where bottlenecks were forming. They were flying blind on a metric central to the business model.</span>
-          </div>
-          <div class="finding-row">
-            <span class="finding-tag">One hire at a time</span>
-            <span class="finding-body">The team treated each hire as a one-time event: find, evaluate, place, done. What the business needed was a pipeline that stayed warm all the time. That&#39;s a different operating model, and no amount of interface improvement would get there without changing the underlying system.</span>
-          </div>
-        </div>
-      </div>
-
       <div class="cd-hero-img-wrap">
-        <img src="assets/ats-brads.jpg" class="cd-hero-img" alt="Teamshares candidates" />
+        <img src="assets/ats-brads.jpg" class="cd-hero-img" alt="The team at Brad&#39;s, a Teamshares network company" />
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">The hardest design work happened before Figma opened</span></div>
-        <p class="cd-body">Before I touched any interface, I mapped every state a candidate could be in across the full lifecycle. That meant the happy path, where everything goes right, and every edge case I could find. What happens when someone is placed but the company folds six months later? What happens to a finalist who didn&#39;t get the offer? What happens when a placed President leaves?</p>
-        <p class="cd-body">Those edge cases defined the data model, the way the system stores and connects its information. The data model defined the product. Getting that wrong would have meant building something that looked right but broke the moment it met real operational load.</p>
-        <div class="cs-callout cs-callout--problem">
-          <div class="cs-callout-label">The stage vocabulary problem</div>
-          <p class="cd-body">Before designing any screens, I spent significant time getting the recruiting team aligned on a shared vocabulary for stages, recruiter by recruiter. What does &#34;screening&#34; mean? What moves someone from &#34;interested&#34; to &#34;qualified&#34;? When is someone on the bench, and when are they out of consideration? That alignment work was unglamorous, and it was the most important design work on the project. Every workflow after it depended on the vocabulary being consistent.</p>
+        <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">Decisions worth explaining</span></div>
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+          <div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Keep candidates in the system without an opening</strong></p>
+            <p class="cd-body">A pipeline needs people who exist apart from any one job. I designed around that, so a qualified leader could stay on the bench and be matched to a company acquired later.</p>
+          </div>
+          <div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Agree on stage names before drawing screens</strong></p>
+            <p class="cd-body">I worked recruiter by recruiter to define each stage. What moves someone from &#34;interested&#34; to &#34;qualified&#34;? When are they on the bench, and when are they out? Every workflow depended on those answers.</p>
+          </div>
+          <div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Map what happens when things go wrong</strong></p>
+            <p class="cd-body">I mapped every state a candidate could be in. What if a finalist doesn&#39;t get the offer? What if a placed president leaves? What if the company folds six months later? Those cases shaped how the system stores and connects information.</p>
+          </div>
+          <div>
+            <p class="cd-body" style="margin-bottom:0.5rem"><strong>Keep candidates informed</strong></p>
+            <p class="cd-body">These were experienced operators, often leaving stable jobs, and they could walk away. I wrote status messages for each stage change, so candidates knew where they stood, what came next, and roughly how long it would take.</p>
+          </div>
         </div>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">The core decision: build something purpose-made, or adapt what we had</span></div>
-        <p class="cd-body">Teamshares already used Lever, a standard enterprise ATS. The obvious path was to configure Lever more carefully and build tools around it. I pushed back on that early.</p>
-        <div class="cs-tradeoff-grid">
-          <div class="cs-tradeoff-card">
-            <div class="cs-tc-label">Option A</div>
-            <div class="cs-tc-title">Extend Lever</div>
-            <div class="cs-tc-body">Lean on the existing ATS. Add structure through custom fields, stages, and integrations. Less to build, faster to ship, familiar to the team. The tradeoff: Lever was built for general hiring at volume, and the Teamshares model didn&#39;t fit its assumptions.</div>
+        <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">Shipping in small pieces</span></div>
+        <p class="cd-body">Recruiters used the product for real work while we built it in short cycles.</p>
+        <div class="workflow-block">
+          <div class="workflow-row">
+            <div class="workflow-step">Scoring rubric (sprint 3)</div>
+            <div class="workflow-body">Evaluation depended on each recruiter&#39;s judgment. The rubric gave &#34;qualified&#34; one meaning.</div>
           </div>
-          <div class="cs-tradeoff-card chosen">
-            <div class="cs-tc-label">Option B <span class="cs-chosen-badge">selected</span></div>
-            <div class="cs-tc-title">Purpose-built internal tool</div>
-            <div class="cs-tc-body">Design an ATS from scratch around the specific operating model. Slower to ship, with more engineering investment. But it could model the bench, support placement-based workflows, give leadership visibility into the pipeline, and be built with a two-sided future in mind.</div>
+          <div class="workflow-row">
+            <div class="workflow-step">Reassignment tools (after pilot)</div>
+            <div class="workflow-body">Recruiters needed to move candidates between openings without losing history.</div>
           </div>
-        </div>
-        <p class="cd-body">Lever&#39;s data model treated every candidate as moving toward a single job opening. Teamshares needed candidates to exist independently of any one opening, and to be matchable to future placements. That&#39;s a different architecture, beyond what any configuration of Lever could support.</p>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">05</span><span class="cs-section-title">Shipping in small pieces, learning under real use</span></div>
-        <p class="cd-body">The product shipped in sprints (short build cycles) with the recruiting team using it in production throughout. That wasn&#39;t just a process choice. It&#39;s how I found the problems that don&#39;t show up in research.</p>
-        <div class="sprint-block">
-          <div class="sprint-row">
-            <div class="sprint-label">Sprint 3</div>
-            <div class="sprint-body">Candidate scoring rubric. Without a structured rubric, evaluation came down to each recruiter&#39;s judgment, so there was no consistent signal for who belonged on the bench and who was out. The rubric made &#34;qualified&#34; mean the same thing across the team.</div>
+          <div class="workflow-row">
+            <div class="workflow-step">Bulk actions (later)</div>
+            <div class="workflow-body">What worked at 20 candidates per recruiter was painful at 60.</div>
           </div>
-          <div class="sprint-row">
-            <div class="sprint-label">Post-pilot</div>
-            <div class="sprint-body">Admin tools for managing assignments. A gap that only showed up once real volume hit. Recruiters needed to reassign candidates across openings without losing history. It didn&#39;t come up in research. It came up immediately in production.</div>
-          </div>
-          <div class="sprint-row">
-            <div class="sprint-label">Later</div>
-            <div class="sprint-body">Bulk actions. Volume grew faster than anyone projected. What worked at 20 candidates per recruiter was painful at 60. Bulk status updates and batch communication became necessary, not nice to have.</div>
-          </div>
-          <div class="sprint-row">
-            <div class="sprint-label">Ongoing</div>
-            <div class="sprint-body">Email hooks to cut the manual status-update loop. Recruiters were spending a lot of time on outbound messages the system could handle. Automating status notifications freed up capacity for real relationship work.</div>
+          <div class="workflow-row">
+            <div class="workflow-step">Email hooks (ongoing)</div>
+            <div class="workflow-body">Automated status updates freed recruiters for relationship work.</div>
           </div>
         </div>
         <div class="cd-screenshots-row cd-screenshots-row--full">
@@ -514,7 +507,7 @@ const CASES = {
         </div>
         <div class="cd-screenshots-row cd-screenshots-row--full">
           <div class="cd-screenshot-frame">
-            <img src="assets/ats-archiving.png" alt="Archiving" />
+            <img src="assets/ats-archiving.png" alt="Bench &amp; archiving" />
             <span>Bench &amp; archiving</span>
           </div>
         </div>
@@ -526,71 +519,23 @@ const CASES = {
         </div>
       </div>
 
-      <div class="cs-pull-quote">
-        <p class="cs-pull-quote-text">"He's quick to step up and guide the team, especially in challenging situations."</p>
-        <p class="cs-pull-quote-attr"><strong>Kevin Rikio Shiiba</strong> · Co-founder &amp; CTO, Teamshares</p>
+      <div class="cs-section">
+        <div class="cs-section-header"><span class="cs-section-num">05</span><span class="cs-section-title">Where it could go</span></div>
+        <p class="cd-body">What we shipped was a tool for recruiters. Candidates were tracked, but they couldn&#39;t take part.</p>
+        <p class="cd-body">Late in the project, I talked with network presidents who had been through the process. Those conversations pointed to a two-sided platform: candidates keep profiles, signal when they&#39;re available, and get matched to new openings. We designed the data structure to allow for it. It wasn&#39;t resourced.</p>
+        <p class="cd-body">My longer view went past presidents. I saw the same system being used to hire employees across Teamshares companies, and becoming the starting point for employee profiles.</p>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">Candidate experience as a design constraint</span></div>
-        <p class="cd-body">Most internal tools treat the candidate as a data object. But the people Teamshares was recruiting, experienced operators who were often leaving stable roles, had real leverage. They could walk away.</p>
-        <div class="cs-callout">
-          <div class="cs-callout-label">The design decision that came out of this</div>
-          <p class="cd-body">I built purpose-made status messages for each stage change. Candidates knew what stage they were in, what came next, and roughly how long it would take. This was a deliberate way to keep high-value candidates engaged through a long process. Losing a finalist at week eight meant restarting a months-long search. The messaging investment paid for itself once.</p>
-        </div>
+        <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">Outcome</span></div>
+        <p class="cd-body">More than 20 leaders went through the system and were placed as Teamshares acquired small businesses. More than 10 other qualified leaders stayed on the bench, where before they would have dropped out of view.</p>
+        <p class="cd-body">The platform replaced Lever and the spreadsheets, and the recruiting team used it daily. Leadership could see the health of the pipeline in one place.</p>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">07</span><span class="cs-section-title">The future the data architecture was built for</span></div>
-        <p class="cd-body">Late in the project I started talking to Network Presidents, the candidates who had been through the process. What I heard shaped a direction nobody had formally proposed: a two-sided platform where candidates keep profiles between application cycles, and Teamshares proactively matches upcoming openings to warm candidates already in the system.</p>
-        <div class="cs-tradeoff-grid">
-          <div class="cs-tradeoff-card">
-            <div class="cs-tc-label">What we shipped</div>
-            <div class="cs-tc-title">One-sided ATS</div>
-            <div class="cs-tc-body">A tool for recruiters to manage the President placement pipeline. Candidates are tracked but passive. Teamshares staff run the whole system.</div>
-          </div>
-          <div class="cs-tradeoff-card chosen">
-            <div class="cs-tc-label">What the architecture enables <span class="cs-chosen-badge">future state</span></div>
-            <div class="cs-tc-title">Two-sided talent platform</div>
-            <div class="cs-tc-body">Candidates keep profiles, signal when they&#39;re available, and get matched to openings proactively. Teamshares stops starting from zero on every search. The bench becomes a living network.</div>
-          </div>
-        </div>
-        <p class="cd-body">The resourcing wasn&#39;t there to build it at the time, and the company reorganized before it could be pursued. But designing toward a future state, even one that doesn&#39;t ship on your watch, is part of the job at a senior level. You&#39;re not just designing for the current sprint. You&#39;re making decisions that open or close future possibilities.</p>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">08</span><span class="cs-section-title">What the outcomes measured</span></div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">20+</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Leaders placed</div>
-            <div class="cs-od-body">Presidents hired and placed into acquired companies through the platform. Executive placements at this level typically take 2 to 6 months each. Placing 20+ through a purpose-built system with a small recruiting team is a serious improvement in throughput over the spreadsheet baseline.</div>
-          </div>
-        </div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">10+</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Leaders benched</div>
-            <div class="cs-od-body">Qualified candidates found, evaluated, and kept in the system for future placement. Under the old model these people would have dropped out entirely. This number shows the bench strategy working: recruiting effort that builds on itself instead of disappearing. It&#39;s the number I&#39;m most proud of, because it proves the pipeline model over the one-hire-at-a-time model.</div>
-          </div>
-        </div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">1</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Source of truth</div>
-            <div class="cs-od-body">All applicant management moved into the platform, replacing Lever and the spreadsheets entirely. With one system, leadership could see pipeline health for the first time. Recruiters stopped duplicating work across tools. Stage data became consistent enough to actually analyze. The product became core infrastructure, used daily until the team was dissolved in a company-wide reorganization.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">09</span><span class="cs-section-title">What I&#39;d do differently</span></div>
-        <p class="cd-body">The stage vocabulary alignment was the right call, but I&#39;d do it faster. I worked recruiter by recruiter to get buy-in on shared language when I could have run a structured workshop up front, written down the decisions, and moved on.</p>
-        <p class="cd-body">On candidate experience, I&#39;d push for it earlier. I raised it as a constraint mid-project, when it should have been in scope from the start. If I&#39;d framed candidate retention as a business risk in the first scoping conversation, it would have been in scope from day one.</p>
-        <div class="cs-reflection">
-          <div class="cs-reflection-title">What this project was really about</div>
-          <p class="cd-body">Getting the right President into an acquired small business is the unlock for employee ownership to actually work. It matters far more than an HR milestone. Every hire placed through this system represented a business moving from a retiring owner&#39;s legacy to something owned by the people who run it. The spreadsheet couldn&#39;t hold that weight. The platform could. The job is designing systems that hold serious weight and don&#39;t break when the business grows past what anyone planned for.</p>
-        </div>
+        <div class="cs-section-header"><span class="cs-section-num">07</span><span class="cs-section-title">What I&#39;d do differently</span></div>
+        <p class="cd-body"><strong>Keep candidates excited.</strong> Status messages told people where they stood. I&#39;d add short updates and extra material throughout the process, such as &#34;XYZ Company was just acquired in [city, state]. Interested?&#34; That keeps people engaged and keeps energy around the opportunity.</p>
+        <p class="cd-body"><strong>Run a stage-name workshop up front.</strong> Going recruiter by recruiter worked, but one structured session could have settled the names faster.</p>
       </div>
 
       <div class="cd-block cd-closer">
