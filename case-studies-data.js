@@ -309,7 +309,7 @@ const CASES = {
           </div>
           <div class="workflow-row">
             <div class="workflow-step">Meet</div>
-            <div class="workflow-body">Analyze, then meet with the president.</div>
+            <div class="workflow-body">Analyze, draft a report, then meet with the president.</div>
           </div>
         </div>
         <div class="cs-callout">
@@ -351,11 +351,11 @@ const CASES = {
         <div class="finding-block">
           <div class="finding-row">
             <div class="finding-tag">Employee rosters</div>
-            <div class="finding-body">Hires and departures in payroll carry through to the roster.</div>
+            <div class="finding-body">A hire or departure in payroll sends a notification that someone in ops has to verify and acknowledge before the roster updates.</div>
           </div>
           <div class="finding-row">
             <div class="finding-tag">Ownership records</div>
-            <div class="finding-body">Those changes carry into the cap table, the record of who owns what.</div>
+            <div class="finding-body">A payroll roster update sends a notification that prompts a manual edit to the cap table, the record of who owns what.</div>
           </div>
         </div>
       </div>
@@ -378,6 +378,7 @@ const CASES = {
         <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">What I&#39;d do differently</span></div>
         <p class="cd-body"><strong>Push for a simple alert.</strong> I let full anomaly detection crowd out a good middle step. A rule such as &#34;flag any run 20% above the last one&#34; needed no history. As far as I know, it never shipped.</p>
         <p class="cd-body"><strong>Raise platform scope on day one.</strong> The case for integrations that served more than payroll landed mid-build, after some architecture choices were already made.</p>
+        <p class="cd-body"><strong>Consider report drafting.</strong> Leads drafted their reports outside the product. If I revisited this tool, I&#39;d look at bringing that step into it.</p>
       </div>
 
       <div class="cd-block cd-closer">
