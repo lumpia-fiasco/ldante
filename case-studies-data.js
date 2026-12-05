@@ -743,19 +743,19 @@ const CASES = {
     layout: 'editorial',
     company: 'Meroxa',
     headline: 'We built the right product for the wrong person.',
-    intro: 'Growth stalled. The team\'s first instinct was better onboarding. My instinct was that the assumption underneath the whole product, about who it was for, was off.',
+    intro: 'Meroxa\'s growth had stalled, and the first instinct was better onboarding. Customer calls showed a bigger problem: the people using the product weren\'t the data engineers we\'d built it for.',
     metrics: [
-      { value: '10x', label: 'larger market we could serve' },
-      { value: '4x',  label: 'increase in user engagement' },
-      { value: '33%', label: 'less time to create a resource' },
-      { value: '3',   label: 'enterprise contracts tied directly to the change in direction' },
+      { value: '10x', label: 'larger market: software engineers outnumber data engineers about ten to one' },
+      { value: '4x',  label: 'more weekly sessions per active user' },
+      { value: '33%', label: 'less time from signup to first resource' },
+      { value: '3',   label: 'deals with large enterprise accounts' },
     ],
     content: `
       <div class="cs-meta-row">
         <div><div class="cs-meta-label">Role</div><div class="cs-meta-val">Principal Product Designer</div></div>
-        <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Research, strategy, information architecture (how the product is organized), design system</div></div>
-        <div><div class="cs-meta-label">Partners</div><div class="cs-meta-val">VP of Product, Engineering, executives</div></div>
-        <div><div class="cs-meta-label">Duration</div><div class="cs-meta-val">~9 months (the pivot and the rebuild)</div></div>
+        <div><div class="cs-meta-label">Scope</div><div class="cs-meta-val">Research, strategy, information architecture, design system</div></div>
+        <div><div class="cs-meta-label">Partners</div><div class="cs-meta-val">VP of Product, engineering, executives</div></div>
+        <div><div class="cs-meta-label">Duration</div><div class="cs-meta-val">About 9 months (pivot and rebuild)</div></div>
       </div>
 
       <div class="cd-hero-img-wrap">
@@ -763,191 +763,108 @@ const CASES = {
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">01</span><span class="cs-section-title">What was actually going on</span></div>
-        <p class="cd-body">Meroxa had a working product: a visual pipeline builder for moving data between systems. You connect a source, connect a destination, and watch data flow. It was a clean concept, it demoed well, and it had early traction. Then the growth curve went flat.</p>
-        <p class="cd-body">The instinct in the room was that something was wrong with the experience. Better onboarding. A cleaner interface. A smoother first run. After the first few research sessions I read it differently. We weren&#39;t talking to the person we thought we were building for, and that wasn&#39;t a usability problem.</p>
-        <div class="cs-callout cs-callout--problem">
-          <div class="cs-callout-label">The uncomfortable part</div>
-          <p class="cd-body">We&#39;d built the product for data engineers. The people actually using it, and hitting its limits, were software engineers on production teams. Those aren&#39;t the same role. They think about the work differently, expect different tools, and worry about completely different things. We&#39;d accidentally found a different market. The question was whether we had the nerve to admit it and go there on purpose.</p>
+        <div class="cs-section-header"><span class="cs-section-num"></span><span class="cs-section-title">What I walked into</span></div>
+        <p class="cd-body">Meroxa had a working visual builder for moving data between systems. You connected a source and a destination, then watched data flow. Its special sauce at the time was streaming that data in real time instead of in batches. It demoed well and had early traction.</p>
+        <p class="cd-body">Early in my time there, I was asked to work through an onboarding design. The real pain was that the product wasn&#39;t gaining significant traction.</p>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/meroxa-pipelines.png" class="cd-screenshot" alt="Pipeline builder — the original product" />
         </div>
-      </div>
-
-      <div class="cd-screenshots-row">
-        <div class="cd-screenshot-frame">
-          <img src="assets/meroxa-pipelines.png" alt="Meroxa original pipeline builder" />
-          <span>Pipeline builder — the original product</span>
-        </div>
-        <div class="cd-screenshot-frame">
-          <img src="assets/meroxa-og-builder.png" alt="Meroxa connector view" />
-          <span>Connector view</span>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/meroxa-og-builder.png" class="cd-screenshot" alt="Connector view" />
         </div>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">02</span><span class="cs-section-title">How I ran the research</span></div>
-        <p class="cd-body">The VP of Product had started noticing this in customer calls. I took ownership of making it rigorous: 14 sessions across active users, churned users (people who had stopped using it), and prospects we re-recruited specifically to stress-test the assumption about who the user was. I wasn&#39;t looking for feature requests. I was looking for three things.</p>
-        <p class="cd-body">Who is actually reaching for this product, and why. Not what they say in intake surveys, but what prompted them to show up. What workarounds they&#39;d built that the product couldn&#39;t support. And what a bad Tuesday looks like for them operationally, because that&#39;s where the real job they need done lives.</p>
-        <div class="cs-hypothesis-block">
-          <div class="cs-hyp-row">
-            <span class="cs-hyp-tag assumed">Assumed</span>
-            <span class="cs-hyp-body">Data engineers building pipelines. Their job is construction. They want a visual, no-code tool so they can move faster without writing infrastructure code from scratch.</span>
+        <div class="cs-section-header"><span class="cs-section-num"></span><span class="cs-section-title">What the calls showed</span></div>
+        <p class="cd-body">The VP of Product and I ran 14 research sessions, four together and five each on our own, with active users, former users and prospects.</p>
+        <p class="cd-body">People were building their pipelines through the command line (CLI), typing commands instead of using the visual builder. These weren&#39;t exactly data engineers. They were software engineers, and as the calls went on, we found this was true for most of our customers at the time.</p>
+        <div class="finding-block">
+          <div class="finding-row">
+            <div class="finding-tag">Assumed</div>
+            <div class="finding-body">Data engineers who wanted a no-code tool to build pipelines faster.</div>
           </div>
-          <div class="cs-hyp-row">
-            <span class="cs-hyp-tag actual">Actual</span>
-            <span class="cs-hyp-body">Software engineers on production teams. Their job is reliability. They already write code, so that&#39;s not the problem. What they don&#39;t have is visibility into what&#39;s happening inside their data streams when something breaks at 2am.</span>
+          <div class="finding-row">
+            <div class="finding-tag">Actual</div>
+            <div class="finding-body">Software engineers who already wrote code and needed to see what was happening when something broke.</div>
           </div>
-          <div class="cs-hyp-row">
-            <span class="cs-hyp-tag implication">Implication</span>
-            <span class="cs-hyp-body">This wasn&#39;t just a different audience. The job was different: &#34;diagnose faster&#34; instead of &#34;build faster.&#34; That one distinction changed how the product worked, how it was organized, the vocabulary, and the onboarding. Everything.</span>
+          <div class="finding-row">
+            <div class="finding-tag">So</div>
+            <div class="finding-body">The job was &#34;diagnose faster,&#34; more than &#34;build faster.&#34;</div>
           </div>
         </div>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">03</span><span class="cs-section-title">Taking it to leadership</span></div>
-        <p class="cd-body">Research findings are only worth something if they move decisions. The VP of Product and I didn&#39;t bring this to exec leadership as a design presentation. We brought it as a business case.</p>
-        <p class="cd-body">The framing was deliberate. We didn&#39;t lead with &#34;our users aren&#39;t who we thought.&#34; We led with &#34;here&#39;s the market we&#39;re currently walking past.&#34; Production engineering teams are a 10x larger addressable market (the total pool of potential customers) than the data engineer segment we&#39;d been targeting. We&#39;d accidentally landed in that market with a product that couldn&#39;t serve it. A focused pivot, a change of direction, toward a code-first developer experience, real-time observability (seeing what&#39;s happening inside running systems), and support for multiple environments would turn a lucky accident into a real position.</p>
-        <div class="cs-callout">
-          <div class="cs-callout-label">Why the framing mattered</div>
-          <p class="cd-body">Leadership was already worried about growth. The hard part wasn&#39;t convincing them something was wrong. It was giving them a path forward that felt like opportunity rather than retreat. &#34;There&#39;s a 10x market one pivot away&#34; turns the same facts into an opportunity. That framing was intentional, and it&#39;s what got us a yes.</p>
+        <div class="cs-section-header"><span class="cs-section-num"></span><span class="cs-section-title">Taking it to leadership</span></div>
+        <p class="cd-body">The VP of Product and I pitched the pivot as a business case: here&#39;s a market we&#39;re walking past. I pitched the product direction and features, based on my conversations with customers and our own engineers. Demographic data we found online showed about ten times more software engineers than data engineers.</p>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-section-header"><span class="cs-section-num"></span><span class="cs-section-title">Decisions worth explaining</span></div>
+        <div>
+          <p class="cd-body" style="margin-bottom:0.5rem"><strong>Make code the source of truth</strong></p>
+          <p class="cd-body">In an iteration review, a user asked, &#34;Which one is the source of truth: the visualization of the data application, or the code itself?&#34; That question settled it for me. The VP of Product and I decided to go code first, built around our Turbine SDK, a toolkit for writing pipelines in code.</p>
+          <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">The visual view, once the center of the product, moved deeper into it. Faster troubleshooting took priority.</p></div>
+        </div>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/stream-to-dag.jpg" class="cd-screenshot" alt="From a stream to a DAG — the concept of structuring a data application as a directed acyclic graph" />
+        </div>
+        <div>
+          <p class="cd-body" style="margin-bottom:0.5rem"><strong>Logs before charts</strong></p>
+          <p class="cd-body">Talking with customers and in-house engineers, I found that when a data stream broke, people opened a terminal, pulled logs and searched for the error. Charts could show that something broke. Logs showed what and why. We made live logs the main view and moved metrics to second place.</p>
+        </div>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/meroxa-iteration.png" class="cd-screenshot" alt="Observability dashboard, an iteration" />
+        </div>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/meroxa-log.png" class="cd-screenshot" alt="Log explorer" />
+        </div>
+        <div>
+          <p class="cd-body" style="margin-bottom:0.5rem"><strong>Organize around what&#39;s running</strong></p>
+          <p class="cd-body">The product had been organized around pipelines. We rebuilt it around environments (where things run), apps (what&#39;s running) and logs (what&#39;s happening now). The home screen needed to answer one question: is anything wrong in production?</p>
+        </div>
+        <div>
+          <p class="cd-body" style="margin-bottom:0.5rem"><strong>Keep the environment in view</strong></p>
+          <p class="cd-body">Enterprise teams worked across several environments, such as development, staging and production, and deploying to the wrong one is a costly mistake. I put the current environment in the top navigation at all times, echoing products like Vercel and Netlify. Developers already knew the pattern.</p>
+          <div class="cs-callout" style="margin-top:0.75rem;margin-bottom:0"><div class="cs-callout-label">Tradeoff</div><p class="cd-body">A pop-up selector would have been cleaner. We accepted a busier navigation bar so people always knew where they were.</p></div>
+        </div>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/meroxa-environments.png" class="cd-screenshot" alt="Environment selection" />
+        </div>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/meroxa-common-env.png" class="cd-screenshot" alt="Common environment selected" />
+        </div>
+        <div class="cd-screenshot-wrap">
+          <img src="assets/meroxa-app-detail.png" class="cd-screenshot" alt="App detail" />
         </div>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">04</span><span class="cs-section-title">The call that unlocked everything else: code first, or visual first</span></div>
-        <p class="cd-body">The original product was built around drag and drop. The new audience didn&#39;t want that. Software engineers are skeptical of tools that hide what&#39;s actually happening. They want to write code, track changes to their infrastructure in version control, and know exactly what&#39;s running where. The first big design decision was whether to evolve the visual approach for the new user or walk away from it entirely.</p>
-        <p class="cd-body">We ran two weeks of concept testing. The answer wasn&#39;t close.</p>
-        <div class="cs-tradeoff-grid">
-          <div class="cs-tradeoff-card">
-            <div class="cs-tc-label">Option A</div>
-            <div class="cs-tc-title">Evolve the visual builder</div>
-            <div class="cs-tc-body">Add code views alongside the visual interface. Let engineers switch between visual and code versions of the same pipeline. Keep the existing approach alive for anyone still using it.</div>
+        <div class="cs-section-header"><span class="cs-section-num"></span><span class="cs-section-title">Outcome</span></div>
+        <div class="finding-block">
+          <div class="finding-row">
+            <div class="finding-tag">Engagement</div>
+            <div class="finding-body">Usage data showed weekly sessions per active user rose 4x, comparing the 90 days before and after. I can&#39;t separate how much came from the new audience and how much from new features.</div>
           </div>
-          <div class="cs-tradeoff-card chosen">
-            <div class="cs-tc-label">Option B <span class="cs-chosen-badge">selected</span></div>
-            <div class="cs-tc-title">Code first, visual second</div>
-            <div class="cs-tc-body">Lead with the Turbine SDK (a toolkit for writing pipelines in code). Engineers write real code, push to environments, and use the interface for observability: seeing what&#39;s running, reading logs, managing access. The visual interface serves monitoring.</div>
+          <div class="finding-row">
+            <div class="finding-tag">Setup time</div>
+            <div class="finding-body">Usage data showed 33% less time from signup to creating the first resource.</div>
           </div>
-        </div>
-        <p class="cd-body">Option A felt safer. It preserved more of what we&#39;d built. But engineers in testing kept asking the same question: &#34;which one is the source of truth?&#34; A hybrid that doesn&#39;t fully commit to either approach serves nobody well. The visual builder wasn&#39;t wrong. It was solving the wrong problem. Keeping it on life support would have weakened both experiences.</p>
-      </div>
-
-      <div class="cd-hero-img-wrap">
-        <img src="assets/stream-to-dag.jpg" class="cd-hero-img" alt="From a stream to a DAG — the concept of structuring a data application as a directed acyclic graph" />
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">05</span><span class="cs-section-title">Rethinking how the product is organized</span></div>
-        <p class="cd-body">The original structure was built around pipelines. Pipelines were the top-level object and everything nested under them. That made sense when the interface was a construction tool. It made no sense when the interface was the observability layer.</p>
-        <p class="cd-body">For production engineers, the main things are environments (where things run), apps (what&#39;s running), and logs (what&#39;s happening right now). Pipelines become an implementation detail inside an app.</p>
-        <div class="cs-callout">
-          <div class="cs-callout-label">The principle that shaped every structure decision</div>
-          <p class="cd-body">Navigate by operational concern. &#34;What&#39;s running in production, and is anything wrong?&#34; should be answerable from the home screen with no drilling down. That pushed environment health, app status, and recent log activity to the top level instead of burying them three screens deep inside a pipeline detail view.</p>
-        </div>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">06</span><span class="cs-section-title">Observability: the feature that wasn&#39;t really a feature</span></div>
-        <p class="cd-body">Early in research I asked every production engineer the same question: what do you do when something breaks in a data stream? Same answer every time. Open a terminal, pull logs, search for errors, cross-reference another service, and hope the relevant event is still in the window. It was fragmented, slow, and often needed elevated permissions just to see anything useful.</p>
-        <div class="cs-tradeoff-grid">
-          <div class="cs-tradeoff-card">
-            <div class="cs-tc-label">What we almost built</div>
-            <div class="cs-tc-title">Metrics-first observability</div>
-            <div class="cs-tc-body">Aggregate charts of throughput, latency, and error rates over time. Familiar to anyone who&#39;s used Datadog or Grafana, two popular monitoring tools. It would have looked complete on a roadmap slide.</div>
+          <div class="finding-row">
+            <div class="finding-tag">Enterprise</div>
+            <div class="finding-body">We landed three deals with large enterprise accounts. The overall usefulness of observability, with multi-environment and team support, factored in heavily, especially paired with real-time streaming.</div>
           </div>
-          <div class="cs-tradeoff-card chosen">
-            <div class="cs-tc-label">What we built instead <span class="cs-chosen-badge">selected</span></div>
-            <div class="cs-tc-title">Log-first observability</div>
-            <div class="cs-tc-body">Real-time log streaming as the main surface. Metrics exist, but they&#39;re secondary. The job was diagnosis, and logs are where diagnosis actually happens.</div>
-          </div>
-        </div>
-        <p class="cd-body">Charts tell you something broke. Logs tell you what broke and why. When you&#39;re in an incident, you don&#39;t pull up a graph to understand it. You go straight to the logs. Building metrics-first would have looked complete on a roadmap and been useless under pressure.</p>
-        <div class="cd-screenshots-row">
-          <div class="cd-screenshot-frame">
-            <img src="assets/meroxa-iteration.png" alt="Meroxa Iteration" />
-            <span>Observability dashboard, an iteration</span>
-          </div>
-          <div class="cd-screenshot-frame">
-            <img src="assets/meroxa-log.png" alt="Meroxa log explorer" />
-            <span>Log explorer</span>
+          <div class="finding-row">
+            <div class="finding-tag">Market</div>
+            <div class="finding-body">The 10x comes from public data comparing the number of software engineers and data engineers. It sized the opportunity. It isn&#39;t a result we measured.</div>
           </div>
         </div>
       </div>
 
       <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">07</span><span class="cs-section-title">The enterprise problem nobody told us about</span></div>
-        <p class="cd-body">The first enterprise deals surfaced a requirement we hadn&#39;t designed for: real organizational structure. A solo developer can share one environment. A team of 20 engineers with development, staging, and production environments can&#39;t. They need isolation, role-based access (different people can do different things), and a way for team leads to see across all environments without drowning in noise.</p>
-        <p class="cd-body">We&#39;d built assuming one environment per user. Enterprise reality was three to five environments per team with overlapping ownership. The hard design problem was not the technical model, which engineering had mostly figured out. It was knowing, at a glance, which environment you&#39;re in before you touch anything. A mistaken deploy to production instead of staging isn&#39;t recoverable.</p>
-        <div class="cs-callout">
-          <div class="cs-callout-label">The specific call that mattered most</div>
-          <p class="cd-body">Keep the environment visible in the top navigation at all times. A pop-up (modal) approach was cleaner and kept less visual clutter in the main interface. But it put the environment one click away instead of always in view. For a mistake that severe, one click away isn&#39;t good enough. The navigation stays slightly noisier. The user always knows where they are. Right tradeoff.</p>
-        </div>
-        <div class="cd-screenshots-row">
-          <div class="cd-screenshot-frame">
-            <img src="assets/meroxa-environments.png" alt="Meroxa Environments" />
-            <span>Environment selection</span>
-          </div>
-          <div class="cd-screenshot-frame">
-            <img src="assets/meroxa-common-env.png" alt="Meroxa Common Environment" />
-            <span>Common environment selected</span>
-          </div>
-        </div>
+        <div class="cs-section-header"><span class="cs-section-num"></span><span class="cs-section-title">What I&#39;d do differently</span></div>
+        <p class="cd-body"><strong>Understand users before solving smaller problems.</strong> I started on onboarding while the bigger issue was traction. That should have sent us to examine the offering itself. I&#39;d get to know the users first, before working on lower-priority problems.</p>
       </div>
-
-      <div class="cd-hero-img-wrap">
-        <img src="assets/meroxa-app-detail.png" class="cd-hero-img" alt="App Detail Screen" />
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">08</span><span class="cs-section-title">How the design system kept us from falling apart</span></div>
-        <p class="cd-body">The change of direction compressed everything. We were redesigning the core structure, building new interaction patterns, and supporting a completely different type of user, all at once, with a small team, on a startup timeline.</p>
-        <p class="cd-body">The Yoshi design system, our shared set of interface parts and rules, wasn&#39;t a separate track. It&#39;s what kept the pace from collapsing into chaos. Component patterns for log display and environment switching were built once and reused across every new surface. Without those building blocks, every screen would have meant starting from scratch on decisions about density, type size, and how to organize information.</p>
-        <p class="cd-body">The tradeoff I navigated: speed versus consistency. Under pressure the temptation is to make one-off components, shipping something that works for this screen right now and reconciling later. I pushed against that every time. &#34;Later&#34; almost never comes at an early-stage startup, and a fragmented component library racks up design debt (shortcuts you pay for later) faster than anything else. A bit more time on each component up front meant every later screen moved faster. That math is always right.</p>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">09</span><span class="cs-section-title">What the numbers mean</span></div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">10x</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Addressable market</div>
-            <div class="cs-od-body">This was a projection made before the pivot, not a measurement taken after it. We sized the production engineering segment against our original data engineer market using analyst data and our own customer data. The 10x figure shaped the business case. I include it because I helped produce it, and because there&#39;s a real difference between &#34;design produced good outcomes&#34; and &#34;design helped identify a strategic opportunity.&#34; This was the second one.</div>
-          </div>
-        </div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">4x</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">User engagement</div>
-            <div class="cs-od-body">Sessions per active user per week, 90 days after the pivot versus 90 days before it. The idea was that a better fit between product and market shows up as more frequent, longer sessions. It did. What I can&#39;t cleanly separate is how much came from the new type of user and how much from the new features. The honest answer is both, and the data doesn&#39;t let me split them.</div>
-          </div>
-        </div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">33%</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Time to create a resource</div>
-            <div class="cs-od-body">Task-based usability tests with the same scenario (deploy an app, check its logs, add a collaborator), before and after the redesign, with 12 participants. The old flow took 4 screens. The redesign took 2. That&#39;s 33% faster on average. Controlled group, controlled scenario. This is the number that holds up.</div>
-          </div>
-        </div>
-        <div class="cs-outcome-row">
-          <div class="cs-outcome-num">3</div>
-          <div class="outcome-detail">
-            <div class="cs-od-title">Enterprise contracts</div>
-            <div class="cs-od-body">Three enterprise deals in the first two quarters after the pivot where the account team named multi-environment support as a deciding factor. Sales attribution is always imprecise. I include it because it sits where the strategic repositioning meets the organizational account model I designed. It closed deals. That counts.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-header"><span class="cs-section-num">10</span><span class="cs-section-title">What I&#39;d do differently</span></div>
-        <p class="cd-body">The pivot worked. We were slower to it than we should have been.</p>
-        <p class="cd-body">The signal that the assumed market was wrong was in the early research. It showed up in how users described their workflows and in the workarounds they&#39;d already built. We spent several months improving the existing product before stepping back to ask whether we were building for the right person at all. That question belongs in the research routine from day one. Not just &#34;are users happy?&#34; but &#34;does the person using this match the person we designed for?&#34; It&#39;s a different question and it has to be asked on purpose.</p>
-        <p class="cd-body">On observability specifically: I made the right call going log-first, but I made it two weeks too late. The metrics-first direction got design work before we killed it. If I&#39;d done the job-level research before any scoping conversation started, I would have landed on log-first from the beginning. The lesson is simple and I&#39;ve carried it since: understand the job before you touch the scope. Not during. Before.</p>
-        <div class="cs-reflection">
-          <div class="cs-reflection-title">The real job</div>
-          <p class="cd-body">The real work of this project was catching the moment a research finding becomes a business decision, and being ready to hand it off clearly. That takes being willing to say something uncomfortable and having enough strategic context to turn it into a path forward. The design that followed was only possible because that framing happened first. When research changes the direction of a company, that&#39;s the job at its highest level.</p>
-        </div>
-      </div>
-
     `,
   },
 
